@@ -1,0 +1,136 @@
+<odoo>
+    <record id="menu_faculty_form" model="website.menu">
+        <field name="name">Create Publication</field>
+        <field name="url">/faculty/form</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">55</field>
+    </record>
+
+
+
+    <template id="create_publication" name="Create Publication">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="oe_structure">
+                    <div class="container">
+                        <form role="form" action="/publication/save" method="POST">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="form-group">
+                                <label for="name" class="control-label">Publication</label>
+                                <input type="text" name="name" t-att-value="name" id="publication_name"
+                                       class="form-control" placeholder="e.g. Mechanical" required="required"/>
+                            </div>
+                            <div class="form-group" >
+                                <label for="title" class="control-label">Conference/ Journal</label>
+                                <input type="text" name="title" t-att-value="title" id="title_name"
+                                       class="form-control" placeholder="e.g. Conference Mechanical" required="required"/>
+                            </div>
+                            <div class="row">
+                                <div class="col" >
+                                    <label for="category" class="control-label">Publication Category</label>
+                                    <select name="category" id="category_type" class="form-control link-style">
+                                            <option value="">Select Option</option>
+                                            <option value="conference">Conference</option>
+                                            <option value="journal">Journal</option>
+                                    </select>
+                                </div>
+
+                                <div class="col">
+                                    <label for="year" class="control-label">Year</label>
+                                    <select name="year" class="form-control link-style">
+                                        <t t-foreach="year_list" t-as="year">
+                                            <option t-att-value="year"><t t-esc="year" /></option>
+                                        </t>
+
+                                    </select>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="publisher" class="control-label">Publisher</label>
+                                        <input type="text" name="publisher" t-att-value="publisher" id="publisher_name"  class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="volume" class="control-label">Volumer</label>
+                                        <input type="text" name="volume" t-att-value="volume" id="volume_name"  class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="issue" class="control-label">Issue</label>
+                                        <input type="text" name="issue" t-att-value="issue" id="issue_name"  class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="pages" class="control-label">Pages</label>
+                                        <input type="text" name="pages" t-att-value="pages" id="pages_name"  class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="location" class="control-label">Conference Location</label>
+                                        <input type="text" name="location" t-att-value="location" id="location_name"  class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col" >
+                                    <div class="form-group" >
+                                        <label for="start">Conference Date</label>
+                                        <input type="date" id="date_name" name="date" value="2018-07-22" min="2010-01-01" max="2025-12-31" />
+                                    </div>
+
+                                </div>
+                            </div>
+                             <div class="form-group" >
+                                <label for="impact_factor" class="control-label">Impact Factor</label>
+                                <input type="text" name="impact_factor" t-att-value="impact_factor" id="impact_factor_name"  class="form-control" />
+                            </div>
+
+
+                            <div class="clearfix oe_login_buttons">
+                                <button type="submit" class="btn btn-primary pull-left">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </t>
+    </template>
+
+
+    <record id="publication_thanks" model="website.page">
+        <field name="name">Thanks</field>
+        <field name="type">qweb</field>
+        <field name="url">/publication-thank-you</field>
+        <field name="website_published">True</field>
+        <field name="key">research.publication_thanks</field>
+        <field name="arch" type="xml">
+            <t name="Thanks" t-name="research.publication_thanks">
+                <t t-call="website.layout">
+                    <div id="wrap">
+                        <div class="container">
+                            <h1>Thanks!</h1>
+                            <div class="col=lg-8">
+                                <div class="alert alert-success" role="status">
+                                    Your message has been sent successfully.
+                                </div>
+                                <p>
+                                    We will get back to you shortly
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+</odoo>

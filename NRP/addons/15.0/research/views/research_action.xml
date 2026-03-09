@@ -1,0 +1,68 @@
+<odoo>
+    <record id="research_publication_action" model="ir.actions.act_window">
+        <field name="name">Publications</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">tree,form,graph</field>
+    </record>
+
+    <record id="research_project_action" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">tree,form,graph</field>
+    </record>
+
+
+    <record id="patent_action" model="ir.actions.act_window">
+        <field name="name">Patent</field>
+        <field name="res_model">patent</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <record id="research_tag_action" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">research_tag</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <record id="faculty_training_action" model="ir.actions.act_window">
+        <field name="name">Trainings</field>
+        <field name="res_model">faculty_training</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="award_action" model="ir.actions.act_window">
+        <field name="name">Awards</field>
+        <field name="res_model">award_achievement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="research_profile_action">
+        <field name="name">Users</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.users</field>
+        <field name="domain">[('department','!=','admin')]</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <!--        <field name="view_id" ref="research_profile_tree"/>-->
+    </record>
+
+    <record model="ir.actions.act_window" id="research_profile_action_second">
+        <field name="name">Second Users</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">faculty_information</field>
+        <field name="domain">[('department','!=','admin')]</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <!--        <field name="view_id" ref="research_profile_tree"/>-->
+    </record>
+
+    <record id="research_action_todo_list_js" model="ir.actions.client">
+        <field name="name">Todo List Owl</field>
+        <field name="tag">research.action_todo_js</field>
+    </record>
+
+    <record id="research_action_dashboard_owl" model="ir.actions.client">
+        <field name="name">Dashboard Owl</field>
+        <field name="tag">research.dashboard_owl</field>
+    </record>
+
+</odoo>

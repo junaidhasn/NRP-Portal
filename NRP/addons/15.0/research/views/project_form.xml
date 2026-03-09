@@ -1,0 +1,138 @@
+<odoo>
+    <record id="research_project_form" model="ir.ui.view">
+        <field name="name">research_project_form</field>
+        <field name="model">research_project</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test2">
+                <header>
+                    <button name="action_process" type="object" groups="research.research_group_civil,
+                    research.research_group_mechanical,research.research_group_electrical,research.research_group_computer_engineering,
+                    research.research_group_computer_science,research.research_group_nusash"
+                            string="Process" class="btn-success"/>
+                    <button name="action_not_approve" type="object" groups="research.research_group_director"
+                            string="Not Approved" class="btn-success"/>
+                    <button name="action_approve" type="object" groups="research.research_group_director"
+                            string="Approved" class="btn-success"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+
+                    <!--                    <header>-->
+                    <!--                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>-->
+                    <!--                    </header>-->
+                    <header>
+                        <field name="tag_ids" widget="many2many_kanban" attrs="{'readonly':[('edit_rights', '>', 0)]}">
+                            <kanban quick_create="false" create="true" delete="true">
+                                <field name="title"/>
+                                <field name="id"/>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <div class="col-sm-2" style="position: relative">
+                                            <a t-if="! read_only_mode" type="delete"
+                                               style="position: absolute; right: 0; padding: 4px; diplay: block">X
+                                            </a>
+                                            <div class="o_kanban_image">
+                                                <img alt="Good"
+                                                     t-att-src="kanban_image('research_tag', 'image', record.id.raw_value)"
+                                                     class="o_kanban_image_inner_pic"/>
+                                                <!--                                            <div class="oe_module_desc">-->
+                                                <!--&lt;!&ndash;                                                <field name="name"/>&ndash;&gt;-->
+                                                <!--                                            </div>-->
+                                            </div>
+                                            <div class="oe_kanban_details">
+                                                <ul>
+                                                    <li>
+                                                        <h4>
+                                                            <field name="title"/>
+                                                        </h4>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                        </field>
+                        <!--                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"-->
+                        <!--                               attrs="{'readonly':[('edit_rights', '>', 0)]}" class="oe_avatar"/>-->
+                    </header>
+
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                        </h1>
+                    </div>
+
+
+                    <group name="placement">
+
+                        <group>
+                            <div/>
+                            <field name="active"/>
+                            <!--                            <field name="manager_id" attrs="{'invisible':[(1, '=', 1)]}" />-->
+                            <!--                            <field name="current_user_id" attrs="{'invisible':[(1, '=', 1)]}" />-->
+                            <!--                            <field name="faculty_ids" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>-->
+                            <field name="funding_agency" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="project_cat" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="project_scope" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="total_budget" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <t t-set="i" t-value="user.id"/>
+                            <field name="date_of_submission" groups="research.research_group_director"/>
+
+                            <field name="project_status" groups="research.research_group_director"/>
+                            <field name="budget_received" groups="research.research_group_director"/>
+                            <field name="edit_rights"
+                                   attrs="{'invisible':[(1, '=', 1)],'readonly':[('edit_rights', '>', 0)]}"/>
+
+                            <field name="date_of_award" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="remarks" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+
+
+                        </group>
+                        <group>
+                            <div/>
+                            <field name="grant" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="procurement" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="hr_induction" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+
+
+                            <field name="attachment0" filename="attachment_name0"
+                                   attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="attachment_name0" invisible="1"/>
+
+                            <field name="attachment1" filename="attachment_name1"
+                                   attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="attachment_name1" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+
+                            <page name="authors" string="Authors">
+                                <group>
+                                    <field name="faculty_ids" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                                </group>
+                            </page>
+                            <!--                            <page name="misc_authors" string="Misc Authors">-->
+                            <!--                                <group>-->
+                            <!--                                    <field name="other_ids" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>-->
+                            <!--                                </group>-->
+                            <!--                            </page>-->
+
+                        </notebook>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" wodget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

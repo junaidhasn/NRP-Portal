@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="research.TodoList" owl="1">
+    <div class="vh-100 overflow-auto bg-muted">
+        <div class="row m-3">
+            <div class="col">
+                <div class="row">
+                     <img src="/research/static/image/NUTECH Research Portal (2).jpg"
+                          style="width: 100%;max-height: 100%"/>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-3 m-0 p-0">
+                        <div class="shadow-sm border m-2 p-4 bg-white text-center">
+                              <div class="d-flex align-items-center justify-content-between">
+                                  <h2>Profiles</h2>
+                                  <a href="">
+                                    <img src="/research/static/image/profi.png" width="140" height="140"/>
+                                  </a>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 m-0 p-0">
+                        <div class="shadow-sm border m-2 p-4 bg-white">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h2>Publications</h2>
+                                <a href="">
+
+                                    <img src="/research/static/image/pub.png" width="140" height="140"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 m-0 p-0">
+                        <div class="shadow-sm border m-2 p-4 bg-white">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h2>Projects</h2>
+                                <a href="">
+                                    <img src="/research/static/image/pro.png" width="140" height="140"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 m-0 p-0">
+                        <div class="shadow-sm border m-2 p-4 bg-white">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h2>Trainings</h2>
+                                <a href="">
+                                    <img src="/research/static/image/tra.png" width="140" height="140"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+               
+
+            </div>
+        </div>
+    </div>
+    </t>
+</templates>

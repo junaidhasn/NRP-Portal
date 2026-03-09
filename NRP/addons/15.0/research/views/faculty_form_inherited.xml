@@ -1,0 +1,53 @@
+<odoo>
+    <record id="faculty_information_view_form" model="ir.ui.view">
+        <field name="name">faculty_information_view_form</field>
+        <field name="model">faculty_information</field>
+        <field name="inherit_id" ref="faculty.faculty_information_form"/>
+
+        <field name="arch" type="xml">
+            <!--            <field name="appointment" position="after">-->
+            <form>
+                <sheet>
+                    <group>
+                        <notebook>
+                            <page string="Publications">
+                                <group>
+                                    <field name="publication_ids" attrs="{'readonly': 1}" style="width:960px;"/>
+                                </group>
+                            </page>
+                            <page string="Projects">
+                                <group>
+                                    <field name="project_ids" attrs="{'readonly': 1}" style="width:960px;"/>
+                                </group>
+
+                            </page>
+                            <page string="Trainings">
+                                <group>
+                                    <field name="training_ids" style="width:960px;"/>
+                                </group>
+
+                            </page>
+                            <page string="Awards">
+                                <group>
+                                    <field name="achievement_ids" style="width:960px;"/>
+                                </group>
+
+                            </page>
+                            <page string="Patents">
+                                <group>
+
+                                    <field name="faculty_ids" style="width:960px;"/>
+                                </group>
+
+                            </page>
+
+
+                        </notebook>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+<odoo>
+    <record model="ir.ui.view" id="faculty_training_tree">
+        <field name="name">faculty_training_tree</field>
+        <field name="model">faculty_training</field>
+        <field name="arch" type="xml" >
+            <tree>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="title"/>
+                <field name="organization"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="remarks"/>
+                <field name="state"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+</odoo>

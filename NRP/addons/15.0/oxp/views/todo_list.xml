@@ -1,0 +1,50 @@
+<odoo>
+    <menuitem id="menu_owl_tutorial" name="Owl Tutorial" sequence="10">
+        <menuitem id="menu_owl_todo_list" name="Todo List" sequence="10" action="action_owl_todo_list"/>
+        <menuitem id="menu_owl_todo_list_js" name="Todo List Owl" sequence="10" action="oxp_action_todo_list_js"/>
+    </menuitem>
+    <record id="action_owl_todo_list" model="ir.actions.act_window">
+        <field name="name">Todo List</field>
+        <field name="res_model">owl.todo.list</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="oxp_action_todo_list_js" model="ir.actions.client">
+        <field name="name">Todo List Owl</field>
+        <field name="tag">oxp.action_todo_list_js</field>
+
+    </record>
+    <record model="ir.ui.view" id="owl_todo_tree_view">
+        <field name="name">owl.todo.tree.view</field>
+        <field name="model">owl.todo.list</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="color" widget="color"/>
+                <field name="completed"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="owl_todo_list_form_view" model="ir.ui.view">
+        <field name="name">owl.todo.list.form.view</field>
+        <field name="model">owl.todo.list</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color"/>
+                        <field name="completed"/>
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

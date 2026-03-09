@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="publication_list_view_form" inherit_id="portal.portal_sidebar">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-if="page_name == 'publication_form_view'">
+                <section style="background-color: #eee;">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <!-- Empty column for spacing -->
+                        </div>
+                        <div class="col-sm-9 d-flex justify-content-end">
+                            <span style="background-color: #9EC8B9; font-size: 1.5em; padding: 5px; border-radius: 5px; color: #092635; margin-top: 10px;">
+                                <strong>
+                                    <t t-esc="publication.state"/>
+                                </strong>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="container py-2">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <!-- ISSN & DOI -->
+
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>ISSN</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.issn"/>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>DOI</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.doi"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+                                        <!-- Title & Year -->
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Conference / Journal Title</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.title"/>
+                                                </p>
+                                            </div>
+
+
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Publication Title</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.name"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+                                        <!-- SDGs & Publisher -->
+                                        <div class="row field-background">
+                                            <!--                                            <div class="col-sm-6">-->
+                                            <!--                                                <p class="mb-0">SDGs</p>-->
+                                            <!--                                                <p class="text-muted mb-0">-->
+                                            <!--                                                    <t t-esc="publication.tag_ids"/>-->
+                                            <!--                                                </p>-->
+                                            <!--                                            </div>-->
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Publisher</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.publisher"/>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Volume</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.volume"/>
+                                                </p>
+                                            </div>
+
+                                        </div>
+
+
+                                        <hr/>
+
+                                        <!-- Affiliated Organization & Category -->
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Affiliated Organization</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.affiliated_organization"/>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Category</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.category"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+                                        <div class="publication-info">
+                                            <!-- Condition to check if the category is 'journal' -->
+                                            <t t-if="publication.category == 'journal'">
+                                                <div class="row field-background">
+                                                    <div class="col-sm-6">
+                                                        <p class="mb-0">
+                                                            <h5>HJRS Category</h5>
+                                                        </p>
+                                                        <p class="text-muted mb-0">
+                                                            <t t-esc="publication.hjrs_category"/>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <p class="mb-0">
+                                                            <h5>Impact Factor</h5>
+                                                        </p>
+                                                        <p class="text-muted mb-0">
+                                                            <t t-esc="publication.impact_factor"/>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                            <!-- Else if the category is 'conference' -->
+                                            <t t-elif="publication.category == 'conference'">
+                                                <div class="row field-background">
+                                                    <div class="col-sm-6">
+                                                        <p class="mb-0">
+                                                            <h5>Conference Location</h5>
+                                                        </p>
+                                                        <p class="text-muted mb-0">
+                                                            <t t-esc="publication.location"/>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <p class="mb-0">
+                                                            <h5>Conference Date</h5>
+                                                        </p>
+                                                        <p class="text-muted mb-0">
+                                                            <t t-esc="publication.date"/>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <hr/>
+
+                                        <!-- Issue & Pages -->
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Issue</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.issue"/>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Pages</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.pages"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <!--                                        <div class="form-group row">-->
+                                        <!--                                            <label class="col-sm-2 col-form-label" for="author_id">Authors</label>-->
+                                        <!--                                            <div class="col-sm-4">-->
+                                        <!--                                                <t t-foreach="publication.faculty_ids" t-as="f_id">-->
+                                        <!--                                                    <t t-out="f_id.name"/>-->
+                                        <!--                                                    <br/>-->
+                                        <!--                                                </t>-->
+
+                                        <!--                                            </div>-->
+                                        <!--                                        </div>-->
+                                        <!--                                        -->
+
+
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Authors</h5>
+                                                </p>
+                                                <div class="col-sm-4">
+                                                    <t t-foreach="publication.faculty_ids" t-as="f_id">
+                                                        <t t-out="f_id.name"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Other Authors</h5>
+                                                </p>
+                                                <div class="col-sm-4">
+                                                    <t t-foreach="publication.other_ids" t-as="f_id">
+                                                        <t t-out="f_id.name"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+
+                                        <!--                                        <t t-if="publication.category == 'journal'">-->
+                                        <!--                                            <div class="row field-background">-->
+                                        <!--                                                <div class="col-sm-6">-->
+                                        <!--                                                    <p class="mb-0">-->
+                                        <!--                                                        <h5>JCR Category</h5>-->
+                                        <!--                                                    </p>-->
+                                        <!--                                                    <p class="text-muted mb-0">-->
+                                        <!--                                                        <t t-esc="publication.jcr_category"/>-->
+                                        <!--                                                    </p>-->
+                                        <!--                                                </div>-->
+                                        <!--                                            </div>-->
+                                        <!--                                        </t>-->
+
+                                        <div class="row field-background">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>Attachment One</h5>
+                                                </p>
+                                                <p class="text-muted mb-4">
+                                                    <t t-esc="publication.attachment_name0"/>
+                                                </p>
+                                            </div>
+
+                                            <div class="row field-background">
+                                                <div class="col-sm-12">
+                                                    <p class="mb-0">
+                                                        <h5>Attachment Two</h5>
+                                                    </p>
+                                                    <p class="text-muted mb-4">
+                                                        <t t-esc="publication.attachment_name1"/>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div class="row field-background">
+
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>SDGs</h5>
+                                                </p>
+
+                                                <p class="text-muted mb-0">
+                                                    <t t-foreach="publication.tag_ids" t-as="tag">
+                                                        <span t-esc="tag.title"/>
+                                                        <br/>
+                                                    </t>
+                                                    <!--                                                    <t t-esc="publication.tag_ids"/>-->
+                                                </p>
+                                            </div>
+                                        </div>
+
+
+                                        <!--                                        <hr/>-->
+                                        <!--                                        <div class="row field-background">-->
+                                        <!--                                            <div class="col-sm-12">-->
+                                        <!--                                                <p class="mb-0">-->
+                                        <!--                                                    <h5>Attachment</h5>-->
+                                        <!--                                                </p>-->
+                                        <!--                                                <p class="text-muted mb-0">-->
+                                        <!--                                                    <t t-esc="publication.first_attachment_ids"/>-->
+                                        <!--                                                </p>-->
+                                        <!--                                            </div>-->
+                                        <!--                                        </div>-->
+                                        <hr/>
+
+                                        <div class="row field-background">
+                                            <div class="col-sm-12">
+                                                <p class="mb-0">
+                                                    <h5>Abstract</h5>
+                                                </p>
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="publication.abstract"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <a t-attf-href="/faculty/send_to_hod/#{publication.id}" class="btn btn-primary mt-3"
+                   t-if="publication.state == 'draft'">Process
+                </a>
+                <div class="container py-2">
+                    <h1>Chat Box</h1>
+                    <t t-call="portal.message_thread">
+                        <t t-set="object" t-value="publication"/>
+                    </t>
+                </div>
+            </t>
+
+
+        </xpath>
+
+
+    </template>
+</odoo>

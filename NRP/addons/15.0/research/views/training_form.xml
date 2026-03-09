@@ -1,0 +1,57 @@
+<odoo>
+    <record id="faculty_training_form" model="ir.ui.view">
+        <field name="name">faculty_training_form</field>
+        <field name="model">faculty_training</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test" >
+                <header>
+
+                    <button name="action_forward" type="object" groups="research.research_group_mechanical,
+                            research.research_group_electrical,research.research_group_civil,
+                            research.research_group_computer_science,research.research_group_computer_engineering,
+                            research.research_group_nusash"
+                            string="Process" class="btn-success"/>
+                    <button name="action_not_approve" type="object" groups="research.research_group_dor"
+                            string="Not Approved" class="btn-success"/>
+                    <button name="action_approve" type="object" groups="research.research_group_dor"
+                            string="Approved" class="btn-success"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                        </h1>
+                    </div>
+
+
+                     <group>
+
+                        <group>
+                            <div/>
+                            <field name="active"/>
+                            <field name="organization" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="date_from" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="date_to" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="remarks" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+
+
+
+                            <field name="edit_rights" attrs="{'invisible':[(1, '=', 1)],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+
+                        </group>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" wodget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

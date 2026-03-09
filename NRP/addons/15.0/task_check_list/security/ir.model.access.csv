@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_task_checklist,access_task_checklist,model_task_checklist,base.group_user,1,1,1,1
+access_task_checklist_dor,access_task_checklist_dor,model_task_checklist_dor,base.group_user,1,1,1,1
+access_task_checklist_noric,access_task_checklist_noric,model_task_checklist_noric,base.group_user,1,1,1,1
+access_task_checklist_hod_project,access_task_checklist_hod_project,model_task_checklist_hod_project,base.group_user,1,1,1,1

@@ -1,0 +1,741 @@
+<odoo>
+    <record id="research_group_management" model="res.groups">
+        <field name="name">Management</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="management_rule_id" model="ir.rule">
+        <field name="name">Management</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_management'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="management_project_rule_id" model="ir.rule">
+        <field name="name">Management</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_management'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="management_training_rule_id" model="ir.rule">
+        <field name="name">Management</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_management'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="management_award_rule_id" model="ir.rule">
+        <field name="name">Management</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_management'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+
+
+    <record id="management_patent_write_rule_id" model="ir.rule">
+        <field name="name">Management</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_management'))]"/>
+        <field name="domain_force">[('state','=','approved')]</field>
+    </record>
+    <!--  ***********************  Director ***************************-->
+    <record id="research_group_director" model="res.groups">
+        <field name="name">Director</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+
+    <record id="director_project_rule_id" model="ir.rule">
+        <field name="name">Director</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_director'))]"/>
+        <field name="domain_force">[('flag_director','=',1) ]</field>
+    </record>
+
+    <record id="director_patent_rule_id" model="ir.rule">
+        <field name="name">Director</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_director'))]"/>
+        <field name="domain_force">[ ('flag_director', '=', 1)]</field>
+    </record>
+
+    <!--  ***********************  Faculty ***************************-->
+    <record id="research_group_faculty" model="res.groups">
+        <field name="name">Faculty</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="faculty_rule_id" model="ir.rule">
+        <field name="name">Faculty</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>
+        <field name="domain_force">[('faculty_ids','=',user.faculty_id.id)]</field>
+        <!--        <field name="domain_force" >[(user.faculty_id.id,'in', 'faculty_ids[0][2]')]</field>-->
+    </record>
+    <record id="faculty_project_rule_id" model="ir.rule">
+        <field name="name">Faculty</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>
+        <field name="domain_force">[('faculty_ids','=',user.faculty_id.id)]</field>
+    </record>
+    <record id="faculty_training_rule_id" model="ir.rule">
+        <field name="name">Faculty</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>
+        <field name="domain_force">['|',('user_id','=',False),('user_id','=',user.id) ]</field>
+    </record>
+    <record id="faculty_award_rule_id" model="ir.rule">
+        <field name="name">Faculty</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>
+        <field name="domain_force">['|',('user_id','=',False),('user_id','=',user.id) ]</field>
+    </record>
+    <record id="faculty_patent_write_rule_id" model="ir.rule">
+        <field name="name">Faculty</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+    <!--    <record id="faculty_achievement_rule_id" model="ir.rule">-->
+    <!--        <field name="name">Faculty</field>-->
+    <!--        <field name="model_id" ref="model_awards_achievements"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_faculty'))]"/>-->
+    <!--        <field name="domain_force">['|',('user_id','=',False),('user_id','=',user.id) ]</field>-->
+    <!--    </record>-->
+    <!--  ***********************  DoR ***************************-->
+    <record id="research_group_dor" model="res.groups">
+        <field name="name">DOR</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="dor_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[ ('flag_dor', '=', 1)]</field>
+    </record>
+    <record id="dor_write_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <!--    <record id="dor_project_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOR</field>-->
+    <!--        <field name="model_id" ref="model_research_project"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>-->
+    <!--        <field name="domain_force">[ ('flag_project_dor', '=', 1)]</field>-->
+    <!--    </record>-->
+    <record id="dor_project_write_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="dor_training_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[('flag_training_dor', '=', 1)]</field>
+    </record>
+    <record id="dor_training_write_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+    </record>
+    <record id="dor_award_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[('flag_award_dor', '=', 1)]</field>
+    </record>
+    <record id="dor_award_write_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+    </record>
+    <record id="dor_patent_write_rule_id" model="ir.rule">
+        <field name="name">DOR</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_dor'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <!--  ***********************  DoU ***************************-->
+    <!--    <record id="research_group_dou" model="res.groups">-->
+    <!--        <field name="name">DoU Office</field>-->
+    <!--        <field name="category_id" ref="base.module_category_research_publication_papers"/>-->
+    <!--    </record>-->
+    <!--    <record id="dou_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOU</field>-->
+    <!--        <field name="model_id" ref="model_research_publication"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>-->
+    <!--        <field name="domain_force">[ ('flag_dou', '=', 1)]</field>-->
+    <!--    </record>-->
+    <!--    <record id="dou_write_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOU</field>-->
+    <!--        <field name="model_id" ref="model_research_publication"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="perm_write" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>-->
+    <!--        <field name="domain_force">[ ('user_id','=',user.id)]</field>-->
+    <!--    </record>-->
+    <!--&lt;!&ndash;    <record id="dou_project_rule_id" model="ir.rule">&ndash;&gt;-->
+    <!--&lt;!&ndash;        <field name="name">DOU</field>&ndash;&gt;-->
+    <!--&lt;!&ndash;        <field name="model_id" ref="model_research_project"/>&ndash;&gt;-->
+    <!--&lt;!&ndash;        <field name="perm_read" eval="True"/>&ndash;&gt;-->
+    <!--&lt;!&ndash;        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>&ndash;&gt;-->
+    <!--&lt;!&ndash;        <field name="domain_force">[ ('flag_project_dou', '=', 1)]</field>&ndash;&gt;-->
+    <!--&lt;!&ndash;    </record>&ndash;&gt;-->
+    <!--    <record id="dou_project_write_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOU</field>-->
+    <!--        <field name="model_id" ref="model_research_project"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="perm_write" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>-->
+    <!--        <field name="domain_force">[ ('user_id','=',user.id)]</field>-->
+    <!--    </record>-->
+    <!--    <record id="dou_training_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOU</field>-->
+    <!--        <field name="model_id" ref="model_faculty_training"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>-->
+    <!--        <field name="domain_force">[('flag_training_dou', '=', 1)]</field>-->
+    <!--    </record>-->
+    <!--    <record id="dou_training_write_rule_id" model="ir.rule">-->
+    <!--        <field name="name">DOU</field>-->
+    <!--        <field name="model_id" ref="model_faculty_training"/>-->
+    <!--        <field name="perm_read" eval="True"/>-->
+    <!--        <field name="perm_write" eval="True"/>-->
+    <!--        <field name="groups" eval="[Command.link(ref('research_group_dou'))]"/>-->
+    <!--        <field name="domain_force">[('user_id','=',user.id)]</field>-->
+    <!--    </record>-->
+    <!--  ***********************  Electrical Engineering Department ***************************-->
+    <record id="research_group_electrical" model="res.groups">
+        <field name="name">Electrical</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="electrical_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[('flag_hod', '=', 1),('department','=','electrical')]</field>
+    </record>
+    <record id="electrical_write_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+    </record>
+    <record id="electrical_project_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','electrical')]</field>
+    </record>
+    <record id="electrical_project_write_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="electrical_training_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','electrical')]</field>
+    </record>
+    <record id="electrical_training_write_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="electrical_award_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','electrical')]</field>
+    </record>
+    <record id="electrical_award_write_rule_id" model="ir.rule">
+        <field name="name">Electrical</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <record id="electrical_patent_write_rule_id" model="ir.rule">
+        <field name="name">Electrical Engineering</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_electrical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <!--  ***********************  Mechanical Engineering Department ***************************-->
+    <record id="research_group_mechanical" model="res.groups">
+        <field name="name">Mechanical</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="mechanical_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('flag_hod', '=', 1),('department','=','mechanical')]</field>
+    </record>
+    <record id="mechanical_write_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="mechanical_project_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','mechanical')]</field>
+    </record>
+    <record id="mechanical_project_write_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="mechanical_training_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','mechanical')]</field>
+    </record>
+    <record id="mechanical_training_write_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="mechanical_award_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','mechanical')]</field>
+    </record>
+    <record id="mechanical_award_write_rule_id" model="ir.rule">
+        <field name="name">Mechanical</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="mechanical_patent_write_rule_id" model="ir.rule">
+        <field name="name">Mechanical Engineering</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_mechanical'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <!--  ***********************  Computer Engineering Department ***************************-->
+    <record id="research_group_computer_engineering" model="res.groups">
+        <field name="name">Computer Engineering</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="computer_engineering_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('flag_hod', '=', 1),('department','=','computer_engineering')]</field>
+    </record>
+    <record id="computer_write_engineering_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="computer_engineering_project_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','computer_engineering')]</field>
+    </record>
+    <record id="computer_engineering_project_write_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="computer_engineering_training_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','computer_engineering')]</field>
+    </record>
+    <record id="computer_engineering_training_write_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="computer_engineering_award_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','computer_engineering')]</field>
+    </record>
+    <record id="computer_engineering_award_write_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <record id="computer_engineering_patent_write_rule_id" model="ir.rule">
+        <field name="name">Computer Engineering</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_engineering'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <!--  ***********************  Civil Department ***************************-->
+    <record id="research_group_civil" model="res.groups">
+        <field name="name">Civil</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="civil_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('flag_hod', '=', 1),('department','=','civil')]</field>
+    </record>
+    <record id="civil_write_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="civil_project_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','civil')]</field>
+    </record>
+    <record id="civil_project_write_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="civil_training_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','civil')]</field>
+    </record>
+    <record id="civil_training_write_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="civil_award_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','civil')]</field>
+    </record>
+    <record id="civil_award_write_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+    <record id="civil_patent_write_rule_id" model="ir.rule">
+        <field name="name">Civil</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_civil'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+    <!--  ***********************  Computer Science Department ***************************-->
+    <record id="research_group_computer_science" model="res.groups">
+        <field name="name">Computer Science</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="computer_science_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('flag_hod', '=', 1),('department','=','computer_science')]</field>
+    </record>
+    <record id="computer_science_write_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="computer_science_project_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','computer_science')]</field>
+    </record>
+
+    <record id="computer_science_project_write_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+    <record id="computer_science_training_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','computer_science')]</field>
+    </record>
+    <record id="computer_science_training_write_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="computer_science_award_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','computer_science')]</field>
+    </record>
+    <record id="computer_science_award_write_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+    <record id="computer_science_patent_write_rule_id" model="ir.rule">
+        <field name="name">Computer Science</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_computer_science'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <!--  ***********************  NUSASH DEPARTMENT ***************************-->
+    <record id="research_group_nusash" model="res.groups">
+        <field name="name">NUSASH</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="nusash_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('flag_hod', '=', 1),('department','=','nusash')]</field>
+    </record>
+    <record id="nusash_write_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="nusash_project_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('flag_hod_project', '=', 1),('department','=','nusash')]</field>
+    </record>
+    <record id="nusash_project_write_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="nusash_training_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('flag_training_hod', '=', 1),('department','=','nusash')]</field>
+    </record>
+    <record id="nusash_training_write_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="nusash_award_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('flag_award_hod', '=', 1),('department','=','nusash')]</field>
+    </record>
+    <record id="nusash_award_write_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+    <record id="nusash_patent_write_rule_id" model="ir.rule">
+        <field name="name">NUSASH</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_nusash'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+    <!---*********************** MAIN ADMIN ********************************-->
+
+    <record id="research_group_main_admin" model="res.groups">
+        <field name="name">Main Admin</field>
+        <field name="category_id" ref="base.module_category_research_publication_papers"/>
+    </record>
+    <record id="main_admin_rule_id" model="ir.rule">
+        <field name="name">Main Admin</field>
+        <field name="model_id" ref="model_research_publication"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_main_admin'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="main_admin_project_rule_id" model="ir.rule">
+        <field name="name">Main Admin</field>
+        <field name="model_id" ref="model_research_project"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_main_admin'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="main_admin_training_rule_id" model="ir.rule">
+        <field name="name">Main Admin</field>
+        <field name="model_id" ref="model_faculty_training"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_main_admin'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="main_admin_award_rule_id" model="ir.rule">
+        <field name="name">Main Admin</field>
+        <field name="model_id" ref="model_award_achievement"/>
+        <field name="perm_read" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_main_admin'))]"/>
+        <field name="domain_force">[('state','=','approved') ]</field>
+    </record>
+    <record id="main_admin_patent_write_rule_id" model="ir.rule">
+        <field name="name">Main Admin</field>
+        <field name="model_id" ref="model_patent"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="groups" eval="[Command.link(ref('research_group_main_admin'))]"/>
+        <field name="domain_force">[ ('user_id','=',user.id)]</field>
+    </record>
+
+
+</odoo>

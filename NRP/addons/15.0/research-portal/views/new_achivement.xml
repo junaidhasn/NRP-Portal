@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="new_achievement_form_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <form method="post">
+                    <div class="form-group row">
+                        <label for="title" class="col-sm-2 col-form-label">Achievement Title</label>
+                        <div class="col-sm-10">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="title" id="title" class="form-control" required="required"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="type" class="col-sm-2 col-form-label">Type</label>
+                        <div class="col-sm-10">
+
+                            <select name="type" id="type" class="form-control link-style">
+
+                                <option value='achievement'>Achievement</option>
+                                <option value='award'>Award</option>
+
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="details" class="col-sm-2 col-form-label">Details</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="details" id="details" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary pull-left">Create Acvhievement</button>
+                        </div>
+                    </div>
+
+
+                </form>
+
+            </t>
+        </t>
+
+
+    </template>
+</odoo>

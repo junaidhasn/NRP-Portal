@@ -1,0 +1,1213 @@
+<odoo>
+    <!--******************************University-Year Wise**********************************************-->
+
+    <record id="yearwise_bar_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboardBar</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_dashboard_form_view_bar"/>
+    </record>
+    <record model="ir.ui.view" id="university_dashboard_form_view_bar">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+
+
+
+
+                        <action string="Publications per Year"
+                                name="%(research.full_bar_year_action)d"/>
+
+                        <action string="Publications per Year - Departments"
+                                name="%(research.year_bar_department_wise_action)d"/>
+                        <action string="Journal/ Conference Publications per Year"
+                                name="%(research.year_bar_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="year_bar_wise_action" model="ir.actions.act_window">
+        <field name="name">Year Wise bar Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_bar"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_bar">
+        <field name="name">research_publication_graph_bar</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph " type="bar" stacked="False">
+                <field name="year_graph"/>
+                <field name="category"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="year_bar_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Year Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_bar_year_graph"/>
+    </record>
+    <record model="ir.ui.view" id="publication_bar_year_graph">
+        <field name="name">research_publication_year_graph_bar</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="bar" stacked="False">
+                <field name="year_graph"/>
+                <field name="department"/>
+
+            </graph>
+        </field>
+    </record>
+    <record id="full_bar_year_action" model="ir.actions.act_window">
+        <field name="name">Full Year Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="yearly_publication_bar_graph"/>
+    </record>
+    <record model="ir.ui.view" id="yearly_publication_bar_graph">
+        <field name="name">yearly_graph_publication_bar</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="bar">
+                <field name="year_graph"/>
+
+
+            </graph>
+        </field>
+    </record>
+    <!--******************************University-User Wise**********************************************-->
+
+
+    <record id="year_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year"
+                                name="%(research.full_year_action)d"/>
+                        <action string="Journal/ Conference Publications per Year"
+                                name="%(research.year_wise_action)d"/>
+                        <action string="Publications per Year - Departments"
+                                name="%(research.year_department_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="year_wise_action" model="ir.actions.act_window">
+        <field name="name">Year Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph">
+        <field name="name">research_publication_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph " type="line">
+                <field name="year_graph"/>
+                <field name="category"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="year_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Year Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_year_graph"/>
+    </record>
+    <record model="ir.ui.view" id="publication_year_graph">
+        <field name="name">research_publication_year_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <field name="year_graph"/>
+                <field name="department"/>
+
+            </graph>
+        </field>
+    </record>
+    <record id="full_year_action" model="ir.actions.act_window">
+        <field name="name">Full Year Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="yearly_publication_graph"/>
+    </record>
+    <record model="ir.ui.view" id="yearly_publication_graph">
+        <field name="name">yearly_graph_publication</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <field name="year_graph"/>
+
+
+            </graph>
+        </field>
+    </record>
+    <!--******************************University-User Wise**********************************************-->
+    <record id="university_user_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_user_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_user_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+
+                        <action string="Publications per Author"
+                                name="%(research.user_bar_wise_action)d"/>
+                        <action string="Publications per Author"
+                                name="%(research.user_wise_action)d"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="user_bar_wise_action" model="ir.actions.act_window">
+        <field name="name">User Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_users_bar"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_users_bar">
+        <field name="name">research_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+
+                <field name="user_id"/>
+            </graph>
+        </field>
+    </record>
+    <record id="user_wise_action" model="ir.actions.act_window">
+        <field name="name">User Wise Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_users">
+        <field name="name">research_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <field name="user_id"/>
+                <field name="year_graph"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <!--******************************University-HJRS Wise**********************************************-->
+    <record id="university_hjrs_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_hjrs_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_hjrs_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Journals per HJRS Category"
+                                name="%(research.hjrs_wise_line_action)d"/>
+
+                        <action string="Journals per HJRS Category - Departments"
+                                name="%(research.hjrs_wise_action)d"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="hjrs_wise_action" model="ir.actions.act_window">
+        <field name="name">HJRS Category Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('category','=','journal')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_hjrs"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_hjrs">
+        <field name="name">research_hjrs_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="False">
+                <field name="hjrs_category"/>
+                <field name="department"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hjrs_wise_line_action" model="ir.actions.act_window">
+        <field name="name">HJRS Category Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('category','=','journal')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_line_graph_hjrs"/>
+    </record>
+    <record model="ir.ui.view" id="publication_line_graph_hjrs">
+        <field name="name">research_hjrs_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <field name="year_graph"/>
+                <field name="hjrs_category"/>
+            </graph>
+        </field>
+    </record>
+
+
+    <!--    ******************************SDG,s***********************-->
+    <record id="university_sdg_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_sdg_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_sdg_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="SDGS Publication"
+                                name="%(research.sdg_wise_action)d"/>
+
+                        <action string="SDGS Project"
+                                name="%(research.sdg_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="sdg_wise_action" model="ir.actions.act_window">
+        <field name="name">SDG Category Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_sdg_hjrs"/>
+    </record>
+    <record model="ir.ui.view" id="publication_sdg_hjrs">
+        <field name="name">research_sdg_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication SDG" stacked="False">
+                <field name="tag_ids"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="sdg_project_wise_action" model="ir.actions.act_window">
+        <field name="name">SDG Category Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_sdg_project"/>
+    </record>
+    <record model="ir.ui.view" id="publication_sdg_project">
+        <field name="name">research_project_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project SDG" stacked="False">
+                <field name="tag_ids"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!--    &lt;!&ndash;******************************University-Project-Users**********************************************&ndash;&gt;-->
+
+    <record id="university_project_user_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_project_user_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_project_user_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Project Data - PI Based"
+                                name="%(research.budget_project_action)d"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="budget_project_action" model="ir.actions.act_window">
+        <field name="name">Budget Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="project_graph_budget"/>
+    </record>
+    <record model="ir.ui.view" id="project_graph_budget">
+        <field name="name">project_budget_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Budget Graph">
+                <field name="department"/>
+                <field name="total_budget" type="measure"/>
+                <field name="budget_received"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <!--    &lt;!&ndash;******************************University-Project-Department**********************************************&ndash;&gt;-->
+    <record id="university_project_department_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_project_department_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_project_department_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Project Data - Department Wise"
+                                name="%(research.user_project_wise_action)d"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="user_project_wise_action" model="ir.actions.act_window">
+        <field name="name">User Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="project_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="project_graph_users">
+        <field name="name">project_users_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project Graph">
+                <field name="user_id"/>
+                <field name="budget_received"/>
+                <field name="total_budget" type="measure"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!--*********************************Mechanical*******************************************-->
+
+    <record id="mechanical_dashboard_action" model="ir.actions.act_window">
+        <field name="name">MechanicalDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="mechanical_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="mechanical_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - Mechanical"
+                                name="%(research.mechanical_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - Mechanical"
+                                name="%(research.mechanical_user_wise_action)d"/>
+                        <action string="Project Categories - Mechanical Engineering Department"
+                                name="%(research.mechanical_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="mechanical_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Mechanical Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','mechanical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_mechanical"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_mechanical">
+        <field name="name">mechanical_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+    <record id="mechanical_user_wise_action" model="ir.actions.act_window">
+        <field name="name">Mechanical Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','mechanical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_mechanical"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_mechanical">
+        <field name="name">mechanical_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+
+    <record id="mechanical_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">Mechanical Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','mechanical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_mechanical_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_mechanical_project_data">
+        <field name="name">mechanical_engineering_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+    <!--*********************************Electrical*******************************************-->
+
+    <record id="electrical_dashboard_action" model="ir.actions.act_window">
+        <field name="name">ElectricalDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="electrical_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="electrical_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - Electrical"
+                                name="%(research.electrical_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - Electrical"
+                                name="%(research.electrical_department_user_wise_action)d"/>
+                        <action string="Project Categories - Electrical Engineering Department"
+                                name="%(research.electrical_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="electrical_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Electrical Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','electrical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_electrical"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_electrical">
+        <field name="name">electrical_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+                <!--<field name="department" />-->
+            </graph>
+        </field>
+    </record>
+    <record id="electrical_department_user_wise_action" model="ir.actions.act_window">
+        <field name="name">Electrical Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','electrical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_electrical"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_electrical">
+        <field name="name">electrical_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="electrical_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">electrical Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','electrical')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_electrical_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_electrical_project_data">
+        <field name="name">electrical_engineering_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+
+    <!--*********************************Civil*******************************************-->
+
+    <record id="civil_dashboard_action" model="ir.actions.act_window">
+        <field name="name">CivilDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="civil_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="civil_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - Civil"
+                                name="%(research.civil_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - Civil"
+                                name="%(research.civil_department_user_wise_action)d"/>
+                        <action string="Project Categories - Civil Engineering Department"
+                                name="%(research.civil_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="civil_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Civil Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','civil')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_civil"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_civil">
+        <field name="name">civil_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+                <!--<field name="department" />-->
+            </graph>
+        </field>
+    </record>
+    <record id="civil_department_user_wise_action" model="ir.actions.act_window">
+        <field name="name">Civil Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','civil')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_civil"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_civil">
+        <field name="name">civil_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="civil_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">civil Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','civil')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_civil_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_civil_project_data">
+        <field name="name">civil_engineering_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+    <!--************************************Computer Engineering****************************************-->
+
+    <record id="computer_engineering_dashboard_action" model="ir.actions.act_window">
+        <field name="name">ComputerEngineeringDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="computer_engineering_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="computer_engineering_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - Computer Engineering"
+                                name="%(research.computer_engineering_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - Computer Engineering"
+                                name="%(research.ce_department_wise_action)d"/>
+                        <action string="Project Categories - Computer Engineering Department"
+                                name="%(research.ce_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="computer_engineering_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Engineering Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','computer_engineering')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_computer_engineering"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_computer_engineering">
+        <field name="name">computer_engineering_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+                <!--<field name="department" />-->
+            </graph>
+        </field>
+    </record>
+    <record id="ce_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Engineering Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','computer_engineering')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_ce"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_ce">
+        <field name="name">computer_engineering_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ce_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Engineering Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','computer_engineering')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_ce_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_ce_project_data">
+        <field name="name">computer_engineering_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!--**********************************Computer Science******************************************-->
+
+    <record id="computer_science_dashboard_action" model="ir.actions.act_window">
+        <field name="name">ComputerScienceDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="computer_science_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="computer_science_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - Computer Science"
+                                name="%(research.computer_science_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - Computer Science"
+                                name="%(research.cs_department_wise_action)d"/>
+                        <action string="Project Categories - Computer Science Department"
+                                name="%(research.cs_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="computer_science_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Science Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','computer_science')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_computer_science"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_computer_science">
+        <field name="name">computer_science_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+                <!--<field name="department" />-->
+            </graph>
+        </field>
+    </record>
+    <record id="cs_department_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Science Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','computer_science')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_cs"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_cs">
+        <field name="name">computer_science_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="cs_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">Computer Science Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','computer_science')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_cs_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_cs_project_data">
+        <field name="name">computer_science_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!--**********************************NUSASH DEPARTMENT******************************************-->
+
+    <record id="nushash_dashboard_action" model="ir.actions.act_window">
+        <field name="name">NushahsDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="nushash_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="nushash_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Publications per Year - NUSHASH"
+                                name="%(research.nushash_department_wise_action)d"/>
+                        <action string="Publications per Faculty Member - NUSHASH"
+                                name="%(research.nushash_second_department_wise_action)d"/>
+                        <action string="Project Categories - NUSHASH Department"
+                                name="%(research.nushash_department_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+    <record id="nushash_department_wise_action" model="ir.actions.act_window">
+        <field name="name">nushash Department Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','nusash')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="publication_graph_department_nushash"/>
+    </record>
+    <record model="ir.ui.view" id="publication_graph_department_nushash">
+        <field name="name">nushash_department_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" type="line">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="year_graph"/>
+                <field name="category"/>
+                <!--<field name="department" />-->
+            </graph>
+        </field>
+    </record>
+    <record id="nushash_second_department_wise_action" model="ir.actions.act_window">
+        <field name="name">nushash Department User Data</field>
+        <field name="res_model">research_publication</field>
+        <field name="domain">[('department','=','nusash')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_nushash"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_nushash">
+        <field name="name">nushash_department_user_graph</field>
+        <field name="model">research_publication</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph">
+                <!--<field name="category_graph" />-->
+                <!--                    <field name="department" />-->
+                <field name="user_id"/>
+                <field name="category"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="nushash_department_project_wise_action" model="ir.actions.act_window">
+        <field name="name">nushash Department Project Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="domain">[('department','=','nusash')]</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="user_graph_department_nushash_project_data"/>
+    </record>
+    <record model="ir.ui.view" id="user_graph_department_nushash_project_data">
+        <field name="name">nushash_department_user_graph_project</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Publication Graph" stacked="false">
+
+                <field name="project_cat"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+    <!--*************************************PI BASE ANOTHER GRAPH *******************-->
+
+    <record id="university_project_department_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_project_department_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_project_department_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string=" Projects per Faculty Member"
+                                name="%(research.second_project_wise_action)d"/>
+                        <action string="Projects Budget per Faculty Member "
+                                name="%(research.first_project_wise_action)d"/>
+
+                        <action string="Project categories for each Faculty Member"
+                                name="%(research.project_category_project_wise_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+
+    <record id="first_project_wise_action" model="ir.actions.act_window">
+        <field name="name">User Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="first_project_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="first_project_graph_users">
+        <field name="name">project_users_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project Graph">
+                <field name="user_id"/>
+                <!--                <field name="budget_received"/>-->
+                <field name="total_budget" type="measure"/>
+
+            </graph>
+        </field>
+    </record>
+    <record id="second_project_wise_action" model="ir.actions.act_window">
+        <field name="name">User Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="second_project_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="second_project_graph_users">
+        <field name="name">project_users_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project Graph">
+                <field name="user_id"/>
+                <!--                <field name="budget_received"/>-->
+                <!--                <field name="total_budget" type="measure"/>-->
+
+            </graph>
+        </field>
+    </record>
+
+    <record id="project_category_project_wise_action" model="ir.actions.act_window">
+        <field name="name">Project Category Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="project_category_project_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="project_category_project_graph_users">
+        <field name="name">project_category_users_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project Category" stacked="False">
+                <field name="user_id"/>
+                <field name="project_cat"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="project_status_project_wise_action" model="ir.actions.act_window">
+        <field name="name">Project Status Wise Data</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="project_status_project_graph_users"/>
+    </record>
+    <record model="ir.ui.view" id="project_status_project_graph_users">
+        <field name="name">project_status_users_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Project Status" stacked="False">
+                <field name="user_id"/>
+                <field name="project_status"/>
+            </graph>
+        </field>
+    </record>
+
+
+    <!--******************************University-Project-Department**********************************************-->
+
+    <record id="university_project_user_dashboard_action" model="ir.actions.act_window">
+        <field name="name">UniversityDashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="university_project_user_dashboard_form_view"/>
+    </record>
+    <record model="ir.ui.view" id="university_project_user_dashboard_form_view">
+        <field name="name">dashboard_form</field>
+        <field name="model">board.board</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard">
+                <board style="1">
+                    <column>
+                        <action string="Projects per Department"
+                                name="%(research.budget_second_project_action)d"/>
+                        <action string="Projects Budget per Department"
+                                name="%(research.budget_third_project_action)d"/>
+
+                        <action string="Project Categories for each Department"
+                                name="%(research.category_fourth_project_action)d"/>
+
+
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="budget_second_project_action" model="ir.actions.act_window">
+        <field name="name">Number of Projects</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="second_graph_budget"/>
+    </record>
+    <record model="ir.ui.view" id="second_graph_budget">
+        <field name="name">second_budget_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+
+            <graph string=" Graph">
+                <field name="department"/>
+                <!--                <field name="total_budget" type="measure"/>-->
+                <!--                <field name="budget_received"/>-->
+            </graph>
+        </field>
+    </record>
+
+    <record id="budget_third_project_action" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="third_graph_budget"/>
+    </record>
+    <record model="ir.ui.view" id="third_graph_budget">
+        <field name="name">third_budget_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+
+            <graph string=" Graph">
+                <field name="department"/>
+                <field name="total_budget" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="category_fourth_project_action" model="ir.actions.act_window">
+        <field name="name">Category Wise Dara</field>
+        <field name="res_model">research_project</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="category_fourth_graph_budget"/>
+    </record>
+    <record model="ir.ui.view" id="category_fourth_graph_budget">
+        <field name="name">category_fourth_budget_graph</field>
+        <field name="model">research_project</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+
+            <graph string="Publication Graph" stacked="False">
+                <field name="project_cat"/>
+                <field name="department"/>
+
+
+            </graph>
+        </field>
+    </record>
+
+
+</odoo>

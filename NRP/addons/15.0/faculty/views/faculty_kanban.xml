@@ -1,0 +1,30 @@
+<odoo>
+    <record id="faculty_information_kanban" model="ir.ui.view">
+        <field name="name">faculty_informationn_kanban</field>
+        <field name="model">faculty_information</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="faculty_image"/>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img class="o_kanban_image_inner_pic"
+                                     t-att-src="kanban_image('faculty.faculty_information', 'faculty_image', record.id.raw_value)" alt="image"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <ul>
+                                    <li>
+                                        <field name="name"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

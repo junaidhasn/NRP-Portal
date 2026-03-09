@@ -1,0 +1,32 @@
+<odoo>
+    <record id="research_tag_kanban" model="ir.ui.view">
+        <field name="name">research_tag_kanban</field>
+        <field name="model">research_tag</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="image"/>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                    <img alt="Very Good" class="o_kanban_image_inner_pic"
+                                     t-att-src="kanban_image('research_tag', 'image', record.id.raw_value)"/>
+                            </div>
+
+
+                            <div class="oe_kanban_details">
+                                <ul>
+                                    <li>
+                                        <field name="name"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

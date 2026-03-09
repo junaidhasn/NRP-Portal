@@ -1,0 +1,18 @@
+<odoo>
+    <record id="research_publication_tree" model="ir.ui.view">
+        <field name="name">research_publication_tree</field>
+        <field name="model">research_publication</field>
+        <field name="arch" type="xml">
+            <tree string="Channel"  decoration-danger="state=='cancelled'">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="year"/>
+                <field name="category"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

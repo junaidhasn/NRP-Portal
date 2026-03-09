@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="research.Dashboard" owl="1">
+
+        <div class="vh-100 overflow-auto bg-muted">
+            <div class="row m-3">
+                <div class="col">
+                    <div class="row">
+                        <div class="col m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white">
+                                <div class="d-flex align-items-center justify-content-between">
+<!--                                    <img src="/research/static/image/nutech.jpg" width="1920" height="300" />-->
+                                    <h1 class="text-primary fw-bold "> NUTech Research Portal (NRP) </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <KpiCard name="'Publications'" value="state.publications.value"/>
+                        <KpiCard name="'Projects'" value="state.projects.value"/>
+                        <KpiCard name="'Trainings'" value="state.trainings.value"/>
+                        <KpiCard name="'Awards'" value="state.awards.value"/>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="text-primary fw-bold">Publications</h3>
+                                    <div class="px-3 py-1 bg-primary cursor-pointer">
+                                        <span class="fa fa-arrow-right text-white"/>
+                                    </div>
+                                </div>
+                                <ChartRenderer type="'line'" title="'Top Products Report'"/>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-6 m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="text-primary fw-bold">Projects</h3>
+                                    <div class="px-3 py-1 bg-primary cursor-pointer">
+                                        <span class="fa fa-arrow-right text-white"/>
+                                    </div>
+                                </div>
+                                <ChartRenderer type="'bar'" title="'Top Products Report'"/>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

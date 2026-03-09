@@ -1,0 +1,16 @@
+<odoo>
+    <record id="faculty_information_tree" model="ir.ui.view">
+        <field name="name">faculty_information_tree</field>
+        <field name="model">faculty_information</field>
+        <field name="arch" type="xml">
+            <tree string="Channel" >
+                <field name="nims"/>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="appointment"/>
+                <field name="designation"/>
+<!--                <field name="faculty_image"/>-->
+            </tree>
+        </field>
+    </record>
+</odoo>

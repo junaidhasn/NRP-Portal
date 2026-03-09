@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="edit_patent_template" name="Edit Patent Form">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <!-- Your page title -->
+                <t t-set="page_title">Edit Patent</t>
+
+                <!-- Main content -->
+                <div class="container mt-2">
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2">
+
+                            <form class="form" method="post"
+                                  t-att-action="'/faculty/patent/edit_patent/' + str(patent.id)">
+
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+
+                                <div class="form-group">
+                                    <label for="title">Patent Title</label>
+                                    <input type="text" class="form-control" id="patent_title" name="patent_title"
+                                           t-att-value="patent.patent_title"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="title">Patent PI</label>
+                                    <input type="text" class="form-control" id="patent_pi" name="patent_pi"
+                                           t-att-value="patent.patent_pi"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="title">Patent License</label>
+                                    <input type="text" class="form-control" id="patent_license" name="patent_license"
+                                           t-att-value="patent.patent_license"/>
+                                </div>
+
+                                <div class="form-group ">
+                                    <label for="type">Patent Status</label>
+                                    <div class="col-sm-16">
+                                        <select name="type" id="patent_status" class="form-control link-style"
+                                                onchange="toggleFieldsVisibility()">
+                                            <option value="filed" t-if="patent.patent_status == 'filed'"
+                                                    selected="selected">Filed
+                                            </option>
+                                            <option value="filed" t-if="patent.patent_status != 'filed'">Filed</option>
+                                            <option value="granted" t-if="patent.patent_status == 'granted'"
+                                                    selected="selected">Granted
+                                            </option>
+                                            <option value="granted" t-if="patent.patent_status != 'granted'">Granted
+                                            </option>
+                                            <option value="licenced" t-if="patent.patent_status == 'licenced'"
+                                                    selected="selected">Licenced
+                                            </option>
+                                            <option value="licenced" t-if="patent.patent_status != 'licenced'">
+                                                Licenced
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row" id="filed_date_field" style="display: none;">
+                                    <label for="filed_date" class="col-sm-2 col-form-label">Filed Date</label>
+                                    <div class="col-sm-12">
+                                        <input type="date" name="filed_date" id="filed_date" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row" id="granted_date_field" style="display: none;">
+                                    <label for="granted_date" class="col-sm-2 col-form-label">Granted Date</label>
+                                    <div class="col-sm-12">
+                                        <input type="date" name="granted_date" id="granted_date" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row" id="licensee_name_field" style="display: none;">
+                                    <label for="licensee_name" class="col-sm-2 col-form-label">Licensee Name</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" name="licensee_name" id="licensee_name"
+                                               class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <script>
+                                    function toggleFieldsVisibility() {
+                                    var patentStatus = document.getElementById("patent_status").value;
+                                    var filedDateField = document.getElementById("filed_date_field");
+                                    var grantedDateField = document.getElementById("granted_date_field");
+                                    var licenseeNameField = document.getElementById("licensee_name_field");
+
+                                    if (patentStatus === "filed") {
+                                    filedDateField.style.display = "block";
+                                    grantedDateField.style.display = "none";
+                                    licenseeNameField.style.display = "none";
+                                    } else if (patentStatus === "granted") {
+                                    filedDateField.style.display = "none";
+                                    grantedDateField.style.display = "block";
+                                    licenseeNameField.style.display = "none";
+                                    } else if (patentStatus === "licenced") {
+                                    filedDateField.style.display = "none";
+                                    grantedDateField.style.display = "none";
+                                    licenseeNameField.style.display = "block";
+                                    }
+                                    }
+
+                                    // Call toggleFieldsVisibility initially to set the initial visibility
+                                    toggleFieldsVisibility();
+                                </script>
+
+
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

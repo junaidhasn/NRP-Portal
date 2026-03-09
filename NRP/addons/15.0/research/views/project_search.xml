@@ -1,0 +1,34 @@
+<odoo>
+    <record id="research_project_search" model="ir.ui.view">
+        <field name="name">research_project_search</field>
+        <field name="model">research_project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="project_status"/>
+                <field name="project_cat"/>
+                <field name="project_scope"/>
+                <field name="project_type"/>
+                <field name="funding_agency"/>
+                <field name="grant"/>
+                <field name="total_budget"/>
+                <field name="department"/>
+                <field name="user_id"/>
+<!--                <field name="co_pi"/>-->
+
+
+                <group expand="1" string="Group By">
+                    <filter string="Users" name='user_id' context="{'group_by':'user_id'}"/>
+                    <filter string="State" name='state' context="{'group_by':'state'}"/>
+                    <filter string="Department" name='department' context="{'group_by':'department'}"/>
+                    <filter string="Project Status" name='project_status' context="{'group_by':'project_status'}"/>
+                    <filter string="Project Type" name='project_type' context="{'group_by':'project_type'}"/>
+                    <filter string="Project Scope" name='project_scope' context="{'group_by':'project_scope'}"/>
+                    <filter string="Project Category" name='project_cat' context="{'group_by':'project_cat'}"/>
+
+
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

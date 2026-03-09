@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="edit_project_template" name="Edit Project Form">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <!-- Your page title -->
+                <t t-set="page_title">Edit Project</t>
+
+                <!-- Main content -->
+                <div class="container mt-2">
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2">
+                            <!-- Edit form -->
+                            <form class="form" method="post"
+                                  t-att-action="'/faculty/project/edit_project/' + str(project.id)">
+                                <!-- CSRF token -->
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <!-- Publication title field -->
+                                <div class="form-group">
+                                    <label for="title">Title</label>
+                                    <input type="text" class="form-control" id="title" name="title"
+                                           t-att-value="project.title"/>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label" for="permit_id">SDGs</label>
+                                    <div class="col-sm-10">
+                                        <select multiple="multiple" name="permit_id" class="form-control select2">
+                                            <t t-foreach="sdgs" t-as="sdg">
+                                                <option t-att="{'value':sdg.name}">
+                                                    <t t-out="sdg.title"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label" for="author_id">PI</label>
+                                    <div class="col-sm-10">
+                                        <select multiple="multiple" name="author_id" class="form-control select2">
+                                            <t t-foreach="faculty" t-as="f">
+                                                <option t-att="{'value':f.name}">
+                                                    <t t-out="f.nims"/>
+                                                    =>
+                                                    <t t-out="f.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                                <!--                                <div class="form-group row">-->
+                                <!--                                    <label class="col-sm-2 col-form-label" for="author_id">Authors</label>-->
+                                <!--                                    <div class="col-sm-4">-->
+                                <!--                                        <select multiple="multiple" name="author_id" class="form-control select2">-->
+                                <!--                                            <t t-foreach="faculty" t-as="f">-->
+                                <!--                                                <option t-att="{'value':f.name}">-->
+                                <!--                                                    <t t-out="f.nims"/>-->
+                                <!--                                                    =>-->
+                                <!--                                                    <t t-out="f.name"/>-->
+                                <!--                                                </option>-->
+                                <!--                                            </t>-->
+                                <!--                                        </select>-->
+                                <!--                                    </div>-->
+                                <!--                                </div>-->
+
+                                <!-- Year field -->
+                                <div class="form-group">
+                                    <label for="funding_agency">Funding Agency</label>
+                                    <input type="text" class="form-control" id="funding_agency" name="funding_agency"
+                                           t-att-value="project.funding_agency"/>
+                                </div>
+
+                                <!-- Publisher field -->
+                                <div class="form-group">
+                                    <label for="project_scope">Project Scope</label>
+                                    <select name="project_scope" id="project_scope" class="form-control link-style">
+                                        <option value="national"
+                                                t-att-selected="project.project_scope == 'national' and 'selected'">
+                                            National
+                                        </option>
+                                        <option value="international"
+                                                t-att-selected="project.project_scope == 'international' and 'selected'">
+                                            International
+                                        </option>
+                                        <!-- Add more options as needed -->
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="project_cat">Project Category</label>
+                                    <select name="project_cat" id="project_cat" class="form-control link-style">
+                                        <option value="defense"
+                                                t-att-selected="project.project_cat == 'defense' and 'selected'">Defense
+                                        </option>
+                                        <option value="hec"
+                                                t-att-selected="project.project_cat == 'hec' and 'selected'">
+                                            HEC
+                                        </option>
+                                        <option value="psf"
+                                                t-att-selected="project.project_cat == 'psf' and 'selected'">
+                                            PSF
+                                        </option>
+                                        <option value="other"
+                                                t-att-selected="project.project_cat == 'other' and 'selected'">Other
+                                        </option>
+                                    </select>
+                                </div>
+
+
+                                <!--                                <div class="form-group">-->
+                                <!--                                    <label for="project_cat">Project Category</label>-->
+
+                                <!--                                    <select name="project_cat" id="project_cat" class="form-control link-style"-->
+                                <!--                                        t-att-value="project.project_cat">-->
+
+                                <!--                                        <option value="defense">Defense</option>-->
+                                <!--                                        <option value="hec">HEC</option>-->
+                                <!--                                        <option value="psf">PSF</option>-->
+                                <!--                                        <option value="psf">Other</option>-->
+
+
+                                <!--                                    </select>-->
+                                <!--                                    -->
+                                <!--                                </div>-->
+
+                                <!--                                <div class="form-group">-->
+                                <!--                                    <label for="year">Year</label>-->
+                                <!--                                    <select name="year" id="year_id" class="form-control link-style">-->
+                                <!--                                        <option value='2015'>2015</option>-->
+                                <!--                                        <option value="2016">2016</option>-->
+                                <!--                                        <option value="2017">2017</option>-->
+                                <!--                                        <option value="2018">2018</option>-->
+                                <!--                                        <option value="2019">2019</option>-->
+                                <!--                                        <option value="2020">2020</option>-->
+                                <!--                                        <option value="2021">2021</option>-->
+                                <!--                                        <option value="2022">2022</option>-->
+                                <!--                                        <option value="2023">2023</option>-->
+                                <!--                                        <option value="2024">2024</option>-->
+                                <!--                                        <option value="2025">2025</option>-->
+                                <!--                                    </select>-->
+                                <!--                                </div>-->
+
+
+                                <div class="form-group">
+                                    <label for="project_type">Project Type</label>
+                                    <select name="project_type" id="project_type" class="form-control link-style">
+                                        <option value="research"
+                                                t-att-selected="project.project_type == 'research' and 'selected'">
+                                            Research
+                                        </option>
+                                        <option value="industrial"
+                                                t-att-selected="project.project_type == 'industrial' and 'selected'">
+                                            Industrial
+                                        </option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="grant">Grant</label>
+                                    <input type="text" class="form-control" id="grant" name="grant"
+                                           t-att-value="project.grant"/>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="remarks">Remarks</label>
+                                    <input type="text" class="form-control" id="remarks" name="remarks"
+                                           t-att-value="project.remarks"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hr_induction">HR Induction</label>
+                                    <input type="text" class="form-control" id="hr_induction" name="hr_induction"
+                                           t-att-value="project.hr_induction"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="procurement">Procurement</label>
+                                    <input type="text" class="form-control" id="procurement" name="procurement"
+                                           t-att-value="project.procurement"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="attachment0">Attachment One</label>
+                                    <input type="file" class="form-control" id="attachment0" name="attachment0"
+                                           t-att-value="project.attachment0"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="attachment1">Attachemnt Two</label>
+                                    <input type="file" class="form-control" id="attachment1" name="attachment1"
+                                           t-att-value="project.attachment1"/>
+                                </div>
+
+                                <!-- Submit button -->
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+<!--    <template id="edit_project_fields_template" name="Edit Project Fields Form">-->
+<!--        <t t-call="portal.portal_layout">-->
+<!--            <t t-call="portal.portal_table">-->
+<!--                &lt;!&ndash; Your page title &ndash;&gt;-->
+<!--                <t t-set="page_title">Edit Project</t>-->
+
+<!--                &lt;!&ndash; Main content &ndash;&gt;-->
+<!--                <div class="container mt-2">-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-md-8 offset-md-2">-->
+<!--                            &lt;!&ndash; Edit form &ndash;&gt;-->
+<!--                            <form class="form" method="post"-->
+<!--                                  t-att-action="'/faculty/project_fields/edit_project/' + str(project.id)">-->
+<!--                                &lt;!&ndash; CSRF token &ndash;&gt;-->
+<!--                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>-->
+
+
+<!--                                <div class="form-group">-->
+
+<!--                                    <div class="col-sm-10">-->
+<!--                                        <input type="radio" id="html" name="project_status" value="applied"/>-->
+<!--                                        <label for="html">Applied</label>-->
+<!--                                        <br/>-->
+<!--                                        <input type="radio" id="css" name="project_status" value="inprogress"/>-->
+<!--                                        <label for="css">In Progress</label>-->
+<!--                                        <br/>-->
+<!--                                        <input type="radio" id="javascript" name="project_status" value="completed"/>-->
+<!--                                        <label for="javascript">Completed</label>-->
+<!--                                    </div>-->
+
+<!--                                </div>-->
+
+
+<!--                                <div class="form-group">-->
+<!--                                    <button type="submit" class="btn btn-primary">Save Changes</button>-->
+<!--                                </div>-->
+<!--                            </form>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--        </t>-->
+<!--    </template>-->
+</odoo>

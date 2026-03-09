@@ -1,0 +1,79 @@
+<odoo>
+    <menuitem id="research_menu_root" name="NUTech Research Portal">
+
+        <menuitem id="menu_owl_tutorial" name="Main" sequence="1" groups="research_group_management">
+            <menuitem id="menu_owl_todo_list_js" sequence="1" name="Main Dashboard"
+                      action="research_action_todo_list_js"/>
+            <!--            <menuitem id="research_menu_action_dashboard_owl" sequence="2" name="Dashboard"-->
+            <!--                      action="research_action_dashboard_owl"/>-->
+        </menuitem>
+
+        <menuitem id="profiles_first_level_menu" name="Profiles" groups="research_group_management" sequence="2">
+            <!--            <menuitem id="research_profile_menu_action" action="research_profile_action"/>-->
+            <menuitem id="research_profile_menu_action_second" name="Profile"
+                      action="research_profile_action_second"/>
+        </menuitem>
+
+        <menuitem id="research_first_level_menu" name="Publications" sequence="3">
+            <menuitem id="research_publication_menu_action" action="research_publication_action" sequence="3"/>
+        </menuitem>
+
+        <menuitem id="projects_first_level_menu" name="Projects"
+                  groups="research_group_management,research_group_director" sequence="4">
+            <menuitem id="research_project_menu_action" action="research_project_action" sequence="4"/>
+        </menuitem>
+
+
+        <menuitem id="training_first_level_menu" name="Trainings" groups="research_group_management" sequence="5">
+            <menuitem id="faculty_training_menu_action" action="faculty_training_action" sequence="5"/>
+        </menuitem>
+
+        <menuitem id="award_settings" name="Awards" groups="research_group_management" sequence="6">
+            <menuitem id="award_menu_settings" sequence="1" name="Awards" action="award_action"/>
+        </menuitem>
+
+
+        <menuitem id="research_dashboard" name="Graphs" groups="research_group_management" sequence="8">
+            <menuitem id="university_dashboard_menu_action" name="Publications">
+                <menuitem id="year_dashboard_menu_action" name="Year" action="year_dashboard_action"/>
+                <menuitem id="year_bar_graph_action" name="Year 2 Bar" action="yearwise_bar_dashboard_action"/>
+
+                <menuitem id="university_user_dashboard_menu_action" name="Author"
+                          action="university_user_dashboard_action"/>
+                <menuitem id="university_hjrs_dashboard_menu_action" name="HJRS"
+                          action="university_hjrs_dashboard_action"/>
+                <menuitem id="university_sdg_dashboard_menu_action" name="SDG"
+                          action="university_sdg_dashboard_action"/>
+            </menuitem>
+
+            <menuitem id="research_dashboard_project" name="Project">
+                <menuitem id="project_dashboard_menu_action" name="Project-PI Base"
+                          action="university_project_department_dashboard_action"/>
+                <menuitem id="project_dashboard" name="Project- Dept Wise"
+                          action="university_project_user_dashboard_action"/>
+            </menuitem>
+            <menuitem id="university_dashboard_department_menu_action" name="Department">
+                <menuitem id="mechanical_dashboard_menu_action" name="Mechanical" action="mechanical_dashboard_action"/>
+                <menuitem id="electrical_dashboard_menu_action" name="Electrical" action="electrical_dashboard_action"/>
+                <menuitem id="civil_dashboard_menu_action" name="Civil" action="civil_dashboard_action"/>
+                <menuitem id="computer_engineering_dashboard_menu_action" name="Computer Engineering"
+                          action="computer_engineering_dashboard_action"/>
+                <menuitem id="computer_science_dashboard_menu_action" name="Computer Science"
+                          action="computer_science_dashboard_action"/>
+                <menuitem id="nushash_dashboard_menu_action" name="NUSHASH"
+                          action="nushash_dashboard_action"/>
+                <!--                        <menuitem id="project_dashboard_menu_action" name="Projects" action="project_dashboard_action"/>-->
+            </menuitem>
+        </menuitem>
+
+
+        <menuitem id="setting_menu" name="Settings" sequence="9" groups="research_group_main_admin">
+            <menuitem id="setting_menu_tag_action" action="research_tag_action"/>
+        </menuitem>
+
+        <menuitem id="patent_settings" name="Patents" sequence="7">
+            <menuitem id="patent_menu_settings" sequence="9" action="patent_action"/>
+        </menuitem>
+
+    </menuitem>
+</odoo>

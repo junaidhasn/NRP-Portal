@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="portal_my_home" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/newform</t>
+                <t t-set="title">
+                    <h4 style="color:blue;">Register Publication</h4>
+                </t>
+
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/publications</t>
+                <t t-set="title">
+                    <h5>Publications</h5>
+                </t>
+                <t t-set="placeholder_count" t-value="'publication_count'"/>
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/project/newform</t>
+                <t t-set="title">
+                    <h4 style="color:blue;">Register Project</h4>
+                </t>
+
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/projects</t>
+                <t t-set="title">
+                    <h5>Projects</h5>
+                </t>
+                <t t-set="placeholder_count" t-value="'project_count'"/>
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/training/newform</t>
+                <t t-set="title">
+                    <h4 style="color:blue;">Register Training</h4>
+                </t>
+
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/trainings</t>
+                <t t-set="title">
+                    <h5>Trainings</h5>
+                </t>
+                <t t-set="placeholder_count" t-value="'training_count'"/>
+
+            </t>
+
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/achievement/newform</t>
+                <t t-set="title">
+                    <h4 style="color:blue;">Register Achievement</h4>
+                </t>
+
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/achievements</t>
+                <t t-set="title">
+                    <h5>Achievements</h5>
+                </t>
+                <t t-set="placeholder_count" t-value="'achievement_count'"/>
+
+            </t>
+
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/patent/newform</t>
+                <t t-set="title">
+                    <h4 style="color:blue;">Register Patent</h4>
+                </t>
+
+
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="url">/faculty/patents</t>
+                <t t-set="title">
+                    <h5>Patents</h5>
+                </t>
+                <t t-set="placeholder_count" t-value="'patent_count'"/>
+            </t>
+        </xpath>
+    </template>
+    <!--****************************************************************************-->
+<!--    <template id="add_other_author_form">-->
+<!--        <t t-call="portal.portal_layout">-->
+<!--            <t t-call="portal.portal_table">-->
+<!--                <form method="post">-->
+<!--                    <div class="form-group row">-->
+<!--                        <label for="name" class="col-sm-2 col-form-label">Name</label>-->
+<!--                        <div class="col-sm-10">-->
+<!--                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>-->
+<!--                            <input type="text" name="name" id="name" class="form-control" required="required"/>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="form-group row">-->
+<!--                        <label for="affiliated_organization" class="col-sm-2 col-form-label">Affiliated Organization-->
+<!--                        </label>-->
+<!--                        <div class="col-sm-10">-->
+<!--                            <input type="text" name="affiliated_organization" id="affiliated_organization"-->
+<!--                                   class="form-control" required="required"/>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+
+<!--                    <div class="form-group row">-->
+<!--                        <label for="remarks" class="col-sm-2 col-form-label">Remarks</label>-->
+<!--                        <div class="col-sm-10">-->
+<!--                            <input type="text" name="remarks" id="remarks" class="form-control" required="required"/>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="form-group row">-->
+<!--                        <div class="col-sm-10">-->
+
+<!--                            <button type="submit"-->
+<!--                                    class="btn btn-primary pull-left">Create-->
+<!--                                Author-->
+<!--                            </button>-->
+
+
+<!--                        </div>-->
+<!--                    </div>-->
+
+
+<!--                </form>-->
+<!--            </t>-->
+<!--        </t>-->
+
+<!--    </template>-->
+    <!--*****************************************************************************-->
+
+
+    <!--****************************************************************************-->
+
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'publication_list_view'" class="breadcrumb-item">Publications</li>
+            <li t-if="page_name == 'new_form_view'" class="breadcrumb-item">Register Publication</li>
+            <li t-if="page_name == 'project_list_view'" class="breadcrumb-item">Projects</li>
+            <li t-if="page_name == 'project_new_form_view'" class="breadcrumb-item">Register Project</li>
+            <li t-if="page_name == 'training_list_view'" class="breadcrumb-item">Trainings</li>
+            <li t-if="page_name == 'training_new_form_view'" class="breadcrumb-item">Register Training</li>
+            <li t-if="page_name == 'achievement_list_view'" class="breadcrumb-item">Achievements</li>
+            <li t-if="page_name == 'achievement_new_form_view'" class="breadcrumb-item">Register achievement</li>
+            <li t-if="page_name == 'patent_list_view'" class="breadcrumb-item">Patents</li>
+
+            <li t-if="page_name == 'publication_form_view'" class="breadcrumb-item">
+                <a href="/faculty/publications">Publications</a>
+            </li>
+            <li t-if="page_name == 'project_form_view'" class="breadcrumb-item">
+                <a href="/faculty/projects">Projects</a>
+            </li>
+            <li t-if="page_name == 'training_form_view'" class="breadcrumb-item">
+                <a href="/faculty/trainings">Trainings</a>
+            </li>
+            <li t-if="page_name == 'achievement_form_view'" class="breadcrumb-item">
+                <a href="/faculty/achievements">Achievements</a>
+            </li>
+            <li t-if="page_name == 'patent_form_view'" class="breadcrumb-item">
+                <a href="/faculty/patents">Patents</a>
+            </li>
+
+        </xpath>
+    </template>
+
+    <!--****************************************************************************-->
+
+
+    <!--****************************************************************************-->
+
+    <template id="publication_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Name</th>
+                        <th class="text-center">Title</th>
+                        <th class="text-center">Year</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="publications" t-as="publication">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/publication/#{publication.id}">
+                                    <t t-out="publication.name"/>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="publication.title"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="publication.year"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="publication.state"/>
+                            </td>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/delete/#{publication.id}"
+                                   class="btn btn-danger" t-if="publication.state == 'draft'">Delete
+                                </a>
+                                <a t-attf-href="/faculty/edit_publication/#{publication.id}"
+                                   class="btn btn-primary" t-if="publication.state == 'draft'">Edit Publication
+
+                                </a>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="project_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Title</th>
+                        <th class="text-center">Total Budget</th>
+                        <th class="text-center">Budget Recieved</th>
+                        <th class="text-center">Project Status</th>
+                        <th class="text-center">Application State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="projects" t-as="project">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/project/#{project.id}">
+                                    <t t-out="project.title"/>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="project.total_budget"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="project.budget_received"/>
+                            </td>
+
+                            <td class="text-center">
+                                <t t-out="project.project_status"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="project.state"/>
+                            </td>
+
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/project/delete/#{project.id}"
+                                   class="btn btn-danger" t-if="project.state == 'draft'">Delete
+                                </a>
+                                <a t-attf-href="/faculty/project/edit_project/#{project.id}"
+                                   class="btn btn-primary" t-if="project.state == 'draft'">Edit Project
+                                </a>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="training_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Title</th>
+                        <th class="text-center">Organization</th>
+                        <th class="text-center">Date From</th>
+                        <th class="text-center">Date To</th>
+<!--                        <th class="text-center">Remarks</th>-->
+                        <th class="text-center">Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="trainings" t-as="training">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/training/#{training.id}">
+                                    <t t-out="training.title"/>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="training.organization"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="training.date_from"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="training.date_to"/>
+                            </td>
+<!--                            <td class="text-center">-->
+<!--                                <t t-out="training.remarks"/>-->
+<!--                            </td>-->
+                            <td class="text-center">
+                                <t t-out="training.state"/>
+                            </td>
+
+                            <td class="text-left">
+                                <a t-attf-href="/faculty/training/delete/#{training.id}"
+                                   class="btn btn-danger" t-if="training.state == 'draft'">Delete
+                                </a>
+
+
+                                <a t-attf-href="/faculty/training/edit_training/#{training.id}"
+                                   class="btn btn-primary" t-if="training.state == 'draft'">Edit Training
+                                </a>
+
+
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="achievement_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Title</th>
+                        <th class="text-center">Type</th>
+                        <th class="text-center">Details</th>
+                        <th class="text-center">Status</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="achievements" t-as="achievement">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/achievement/#{achievement.id}">
+                                    <t t-out="achievement.title"/>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="achievement.type"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="achievement.details"/>
+                            </td>
+
+                            <td class="text-center">
+                                <t t-out="achievement.state"/>
+                            </td>
+
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/achievement/delete/#{achievement.id}"
+                                   class="btn btn-danger" t-if="achievement.state == 'draft'">Delete
+                                </a>
+
+
+                                <a t-attf-href="/faculty/achievement/edit_achievement/#{achievement.id}"
+                                   class="btn btn-primary" t-if="achievement.state == 'draft'">Edit Achievement
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="patent_list_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Patent Title</th>
+                        <th class="text-center">Patent PI</th>
+                        <th class="text-center">License</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="patents" t-as="patent">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/patent/#{patent.id}">
+                                    <t t-out="patent.patent_title"/>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="patent.patent_pi"/>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="patent.state"/>
+                            </td>
+
+                            <td class="text-center">
+                                <a t-attf-href="/faculty/patent/delete/#{patent.id}"
+                                   class="btn btn-danger" t-if="patent.state == 'draft'">Delete
+                                </a>
+
+
+                                <a t-attf-href="/faculty/patent/edit_patent/#{patent.id}"
+                                   class="btn btn-primary" t-if="patent.state == 'draft'">Edit Patent
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!--****************************************************************************-->
+
+
+</odoo>

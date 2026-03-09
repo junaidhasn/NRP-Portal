@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+<!--        <record id="landing_page_action" model="ir.actions.act_window">-->
+<!--            <field name="name">Landing Page</field>-->
+<!--            <field name="res_model">custom.landing.page</field>-->
+<!--            <field name="view_mode">form</field>-->
+<!--            <field name="view_id" ref="view_landing_page_form"/>-->
+<!--        </record>-->
+        <!--        <menuitem id="menu_landing_page" name="Landing Page" action="landing_page_action"/>-->
+
+        <record id="view_landing_page_form" model="ir.ui.view">
+            <field name="name">landing.page.form</field>
+            <field name="model">custom.landing.page</field>
+            <field name="arch" type="xml">
+                <form string="Landing Page">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <!-- Add more fields here if needed -->
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

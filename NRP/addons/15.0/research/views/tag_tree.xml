@@ -1,0 +1,13 @@
+<odoo>
+    <record id="research_tag_tree" model="ir.ui.view">
+        <field name="name">research_tag_tree</field>
+        <field name="model">research_tag</field>
+        <field name="arch" type="xml">
+            <tree string="Channel" >
+                <field name="name"/>
+                <field name="title"/>
+                <field name="image"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

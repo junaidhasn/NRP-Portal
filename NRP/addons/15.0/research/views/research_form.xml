@@ -1,0 +1,235 @@
+<odoo>
+    <record id="research_publication_form" model="ir.ui.view">
+        <field name="name">research_publication_form</field>
+        <field name="model">research_publication</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test" banner_route="/account/account_dashboard_onboarding">
+                <header>
+
+                    <button name="action_forward" type="object" groups="research.research_group_mechanical,
+                            research.research_group_electrical,research.research_group_civil,
+                            research.research_group_computer_science,research.research_group_computer_engineering,
+                            research.research_group_nusash"
+                            string="Process" class="btn-success"/>
+                    <button name="action_not_approve" type="object" groups="research.research_group_dor"
+                            string="Not Approved" class="btn-success"/>
+                    <button name="action_approve" type="object" groups="research.research_group_dor"
+                            string="Approved" class="btn-success"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <header>
+
+                        <!--                        <field name="display_image" widget="image"/>-->
+                        <!--                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>-->
+                        <!--                        <field name="tag_ids" widget="many2many_kanban">-->
+                        <!--                            <kanban quick_create="false" create="true" delete="true">-->
+                        <!--                                <field name="image"/>-->
+
+
+                        <!--                                -->
+
+
+                        <!--                                <templates>-->
+                        <!--                                    <t t-name="kanban-box">-->
+                        <!--&lt;!&ndash;                                        <field name="image"/>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                        <div class="oe_kanban_global_click" style="position: relative">&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                            <a t-if="! read_only_mode" type="delete"&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                               style="position: absolute; right: 0; padding: 4px; diplay: inline-block">&ndash;&gt;-->
+
+                        <!--&lt;!&ndash;                                            </a>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                            <div class="oe_module_vignette">&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                                <img t-att-src="kanban_image('research_tag', 'image_small', record.id.raw_value)"&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                                     class="oe_avatar oe_kanban_avatar_smallbox"/>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                                <div class="oe_module_desc">&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                                    <field name="name"/>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                                </div>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                            </div>&ndash;&gt;-->
+                        <!--&lt;!&ndash;                                        </div>&ndash;&gt;-->
+                        <!--                                        <div class="o_kanban_image">-->
+                        <!--                                            <img alt="Avatar" t-att-src="kanban_image('research_tag', 'avatar_128', record.image.raw_value)"-->
+                        <!--                                                />-->
+                        <!--                                        </div>-->
+
+                        <!--                                    </t>-->
+                        <!--                                </templates>-->
+                        <!--                            </kanban>-->
+                        <!--                        </field>-->
+
+
+                    </header>
+
+                    <header>
+                        <field name="tag_ids" widget="many2many_kanban" attrs="{'readonly':[('edit_rights', '>', 0)]}">
+                            <kanban quick_create="false" create="true" delete="true">
+                                <field name="title"/>
+                                <field name="id"/>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <div class="col-sm-2" style="position: relative">
+                                            <a t-if="! read_only_mode" type="delete"
+                                               style="position: absolute; right: 0; padding: 4px; diplay: block"> X
+                                            </a>
+                                            <div class="o_kanban_image">
+                                                <img alt="Good"
+                                                     t-att-src="kanban_image('research_tag', 'image', record.id.raw_value)"
+                                                     class="o_kanban_image_inner_pic"/>
+                                                <!--                                            <div class="oe_module_desc">-->
+                                                <!--&lt;!&ndash;                                                <field name="name"/>&ndash;&gt;-->
+                                                <!--                                            </div>-->
+                                            </div>
+                                            <div class="oe_kanban_details" >
+                                                <ul>
+                                                    <li>
+                                                        <h4>
+                                                            <field name="title"/>
+                                                        </h4>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                        </field>
+                        <!--                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"-->
+                        <!--                               attrs="{'readonly':[('edit_rights', '>', 0)]}" class="oe_avatar"/>-->
+                    </header>
+
+                    <group>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" groups="research.research_group_main_admin" />
+                            </h1>
+                        </div>
+                    </group>
+                    <group>
+
+                        <group>
+                            <!--                            <field name="image" class="oe_avatar" widget="image"/>-->
+
+                            <field name="category" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="title" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="year" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="date" attrs="{'invisible':[('category', '!=', 'conference')],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="issn" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="doi" widget="url" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+
+                            <field name="attachment0" filename="attachment_name0"
+                                   attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="attachment_name0" invisible="1"/>
+
+                            <field name="attachment1" filename="attachment_name1"
+                                   attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="attachment_name1" invisible="1"/>
+
+                            <!--                            <field name="first_attachment_ids" widget="many2many_binary" class="oe_inline"/>-->
+                            <!--                            <field name="second_attachment_ids" widget="many2many_binary" class="oe_inline"/>-->
+                        </group>
+
+
+                        <group>
+
+                            <field name="publisher" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="volume" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="issue" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="pages" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="location" attrs="{'invisible':[('category', '!=', 'conference')],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="hjrs_category" attrs="{'invisible':[('category', '!=', 'journal')],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+                            <!--                            <field name="attachment_ids" widget="many2many_binary" class="oe_inline"/>-->
+
+                            <!--<field name="status" attrs="{'invisible':[(1, '=', 1)]}"/>-->
+                            <field name="edit_rights" attrs="{'invisible':[(1, '=', 1)],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+
+
+
+
+                            <field name="impact_factor" attrs="{'invisible':[('category', '!=', 'journal')],
+                            'readonly':[('edit_rights', '>', 0)]}"/>
+                            <field name="affiliated_organization" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                            <!--                            <field name='image' widget="image" class="oe_avatar"/>-->
+
+                        </group>
+                    </group>
+                    <!--                    <group>-->
+                    <!--                        <field name="avatar_selection"/>-->
+                    <!--                        <div>-->
+
+                    <!--                            <img t-att-src="record.avatar_urls[avatar_selection]"-->
+                    <!--                                 style="max-width: 100px; max-height: 100px;"/>-->
+                    <!--                        </div>-->
+                    <!--                    </group>-->
+
+
+                    <!--                    <group>-->
+                    <!--                        <field name="image_path"/>-->
+                    <!--                        <group>-->
+                    <!--                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">-->
+                    <!--                                <div>-->
+                    <!--                                    <input type="checkbox" id="image1" name="image1" value="image1"/>-->
+                    <!--                                    <label for="image1">-->
+                    <!--                                        <img src="https://th.bing.com/th/id/OIP.Bz4EREOY8jwzORLUoAddOAAAAA?pid=ImgDet&amp;w=187&amp;h=140&amp;c=7&amp;dpr=1.3"-->
+                    <!--                                             style="max-width: 100px; max-height: 100px;"/>-->
+                    <!--                                    </label>-->
+                    <!--                                </div>-->
+                    <!--                                <div>-->
+                    <!--                                    <input type="checkbox" id="image2" name="image2" value="image2"/>-->
+                    <!--                                    <label for="image2">-->
+                    <!--                                        <img src="https://th.bing.com/th/id/OIP.Bz4EREOY8jwzORLUoAddOAAAAA?pid=ImgDet&amp;w=187&amp;h=140&amp;c=7&amp;dpr=1.3"-->
+                    <!--                                             style="max-width: 100px; max-height: 100px;"/>-->
+                    <!--                                    </label>-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                        </group>-->
+
+                    <!--                    </group>-->
+
+
+                    <group>
+                        <field name="abstract" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                    </group>
+                    <group>
+                        <notebook>
+
+                            <page name="authors" string="Authors">
+                                <group>
+                                    <field name="faculty_ids" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                                </group>
+                            </page>
+                            <page name="misc_authors" string="Misc Authors">
+                                <group>
+                                    <field name="other_ids" attrs="{'readonly':[('edit_rights', '>', 0)]}"/>
+                                </group>
+                            </page>
+
+                        </notebook>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" wodget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="res_users_view_form" model="ir.ui.view">
+        <field name="name">res.users.view.form.inherit.gamification</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <field name="login" position="after">
+                <group>
+                    <field name="faculty_id"/>
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

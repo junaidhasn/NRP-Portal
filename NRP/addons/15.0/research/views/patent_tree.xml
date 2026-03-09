@@ -1,0 +1,17 @@
+<odoo>
+    <record id="patent_tree" model="ir.ui.view">
+        <field name="name">patent_tree_patent</field>
+        <field name="model">patent</field>
+        <field name="arch" type="xml">
+            <tree>
+                <!--                <field name="user_id" widget="many2one_avatar_user"/>-->
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="patent_title"/>
+                <!--                <field name="patent_pi"/>-->
+                <field name="patent_license"/>
+                <field name="state"/>
+            </tree>
+
+        </field>
+    </record>
+</odoo>

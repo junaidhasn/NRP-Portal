@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="new_project_form_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <form method="post" enctype="multipart/form-data">
+                    <div class="form-group row">
+                        <label for="title" class="col-sm-2 col-form-label">Project Title</label>
+                        <div class="col-sm-10">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="title" id="title" class="form-control" required="required"/>
+                        </div>
+                    </div>
+<!--                    <div class="form-group row">-->
+<!--                        <label for="co_pi" class="col-sm-2 col-form-label">Co-PI</label>-->
+<!--                        <div class="col-sm-10">-->
+<!--                            <input type="text" name="co_pi" id="co_pi" class="form-control"/>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="author_id">PI</label>
+                        <div class="col-sm-4">
+                            <select multiple="multiple" name="author_id" class="form-control select2">
+                                <t t-foreach="faculty" t-as="f">
+                                    <option t-att="{'value':f.name}">
+                                        <t t-out="f.nims"/>
+                                        =>
+                                        <t t-out="f.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group row">
+                        <label for="funding_agency" class="col-sm-2 col-form-label">Funding Agency</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="funding_agency" id="funding_agency" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="grant" class="col-sm-2 col-form-label">Grant</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="grant" id="grant" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="project_cat" class="col-sm-2 col-form-label">Project Category</label>
+                        <div class="col-sm-10">
+                            <select name="project_cat" id="project_cat" class="form-control link-style">
+
+                                <option value='defense'>Defense</option>
+                                <option value='hec'>HEC</option>
+                                <option value='psf'>PSF</option>
+                                <option value='other'>Other</option>
+
+
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="permit_id">SDGs</label>
+                        <div class="col-sm-10">
+                            <select multiple="multiple" name="permit_id" class="form-control select2">
+                                <t t-foreach="sdgs" t-as="sdg">
+                                    <option t-att="{'value':sdg.name}">
+                                        <t t-out="sdg.title"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="project_type" class="col-sm-2 col-form-label">Project Type</label>
+                        <div class="col-sm-10">
+                            <select name="project_type" id="project_type" class="form-control link-style">
+
+                                <option value="research">Research</option>
+                                <option value="industrial">Industrial</option>
+
+
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="project_scope" class="col-sm-2 col-form-label">Project Scope</label>
+                        <div class="col-sm-10">
+                            <select name="project_scope" id="project_scope" class="form-control link-style">
+
+                                <option value="national">National</option>
+                                <option value="international">International</option>
+
+
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="remarks" class="col-sm-2 col-form-label">Remarks</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="remarks" id="remarks" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="hr_induction" class="col-sm-2 col-form-label">HR Induction</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="hr_induction" id="hr_induction" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="procurement" class="col-sm-2 col-form-label">Procurement</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="procurement" id="procurement" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="attachment0" class="col-sm-2 col-form-label">Attachment One</label>
+                        <div class="col-sm-4">
+                            <input type="file" name="attachment0" id="attachment0"
+                                   class="file"/>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="attachment1" class="col-sm-4 col-form-label">Attachment Two</label>
+                            <div class="col-sm-6">
+                                <input type="file" name="attachment1" id="attachment1"
+                                       class="file"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary pull-left">Create Project</button>
+                        </div>
+                    </div>
+
+
+                </form>
+
+            </t>
+        </t>
+
+
+    </template>
+</odoo>

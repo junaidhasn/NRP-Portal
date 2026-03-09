@@ -1,0 +1,17 @@
+<odoo>
+    <record model="ir.ui.view" id="other_author_tree">
+        <field name="name">other_author_tree</field>
+        <field name="model">other_author</field>
+        <field name="arch" type="xml">
+            <tree>
+
+                <field name="name"/>
+                <field name="affiliated_organization"/>
+
+
+
+            </tree>
+        </field>
+    </record>
+
+</odoo>

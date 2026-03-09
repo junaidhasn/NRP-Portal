@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="faculty_menu_root" name="Faculty Portal">
+        <menuitem id="faculty_first_level_menu" name="Faculty">
+            <menuitem id="faculty_root_menu_action" action="faculty_menu_action"/>
+        </menuitem>
+    </menuitem>
+</odoo>

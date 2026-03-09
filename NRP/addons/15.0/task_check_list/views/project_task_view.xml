@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="view_task_form2_inherit_form_view">
+        <field name="name">publication.task.form.view</field>
+        <field name="model">research_publication</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_mechanical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_electrical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_civil'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_nusash'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_engineering'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_science'))]"/>
+
+        <field name="inherit_id" ref="research.research_publication_form"/>
+        <field name="arch" type="xml">
+            <page name="misc_authors" position="after">
+                <page name="checklist" string="Checklist">
+                    <group>
+                        <group string="Checklist">
+                            <field name="task_checklist" widget="many2many_checkboxes"/>
+                        </group>
+                        <group string="Completed">
+                            <field name="checklist_progress" widget="percentpie"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+            <button name="action_forward" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress' ,'!=', 100)]}</attribute>
+            </button>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="view_task_tree2_inherit_tree_view">
+        <field name="name">publication.task.tree.view</field>
+        <field name="model">research_publication</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_mechanical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_nusash'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_electrical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_civil'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_engineering'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_science'))]"/>
+        <field name="inherit_id" ref="research.research_publication_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="checklist_progress" widget="progressbar"/>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_hod_form_view">
+        <field name="name">project_hod_form_view</field>
+        <field name="model">research_project</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_nusash'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_electrical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_mechanical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_civil'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_engineering'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_science'))]"/>
+        <field name="inherit_id" ref="research.research_project_form"/>
+        <field name="arch" type="xml">
+
+            <page name="authors" position="after">
+            <page name="checklist" string="Checklist">
+                <group>
+                    <group string="Checklist">
+                        <field name="task_checklist_hod_project" widget="many2many_checkboxes"/>
+                    </group>
+                    <group string="Completed">
+                        <field name="checklist_progress_hod_project" widget="percentpie"/>
+                    </group>
+                </group>
+            </page>
+            </page>
+
+            <button name="action_process" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress_hod_project' ,'!=', 100)]}</attribute>
+            </button>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_hod_tree_view">
+        <field name="name">project_hod_tree_view</field>
+        <field name="model">research_project</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_nusash'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_electrical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_mechanical'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_civil'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_engineering'))]"/>
+        <field name="groups_id" eval="[(4, ref('research.research_group_computer_science'))]"/>
+        <field name="inherit_id" ref="research.research_project_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="checklist_progress_hod_project" widget="progressbar"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="view_form_checklist_dor">
+        <field name="name">view_form_checklist_dor</field>
+        <field name="model">research_publication</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_dor'))]"/>
+        <field name="inherit_id" ref="research.research_publication_form"/>
+        <field name="arch" type="xml">
+            <page name="misc_authors" position="after">
+                <page name="checklist" string="Checklist">
+                    <group>
+                        <group string="Checklist">
+                            <field name="task_checklist_dor" widget="many2many_checkboxes"/>
+                        </group>
+                        <group string="Completed">
+                            <field name="checklist_progress_dor" widget="percentpie"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+            <button name="action_approve" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress_dor' ,'!=', 100)]}</attribute>
+            </button>
+            <button name="action_not_approve" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress_dor' ,'!=', 100)]}</attribute>
+            </button>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_tree_checklist_dor">
+        <field name="name">view_tree_checklist_dor</field>
+        <field name="model">research_publication</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_dor'))]"/>
+        <field name="inherit_id" ref="research.research_publication_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="checklist_progress_dor" widget="progressbar"/>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_form_checklist_noric">
+        <field name="name">view_form_checklist_noric</field>
+        <field name="model">research_project</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_director'))]"/>
+        <field name="inherit_id" ref="research.research_project_form"/>
+        <field name="arch" type="xml">
+            <group name="placement" position="after">
+                <group>
+                    <notebook>
+                        <page name="checklist" string="Checklist">
+                            <group>
+                                <group string="Checklist">
+                                    <field name="task_checklist_noric" widget="many2many_checkboxes"/>
+                                </group>
+                                <group string="Completed">
+                                    <field name="checklist_progress_noric" widget="percentpie"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </group>
+            </group>
+            <button name="action_approve" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress_noric' ,'&lt;', 100)]}</attribute>
+            </button>
+            <button name="action_not_approve" position="attributes">
+                <attribute name="attrs">{'invisible': [('checklist_progress_noric' ,'&lt;', 100)]}</attribute>
+            </button>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="view_tree_checklist_noric">
+        <field name="name">view_tree_checklist_noric</field>
+        <field name="model">research_project</field>
+        <field name="groups_id" eval="[(4, ref('research.research_group_director'))]"/>
+        <field name="inherit_id" ref="research.research_project_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="checklist_progress_noric" widget="progressbar"/>
+            </field>
+        </field>
+    </record>
+
+
+</odoo>

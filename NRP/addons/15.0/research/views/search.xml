@@ -1,0 +1,48 @@
+<odoo>
+    <record id="research_publication_search" model="ir.ui.view">
+        <field name="name">research_publication_search</field>
+        <field name="model">research_publication</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="year"/>
+                <field name="department"/>
+                <field name="category"/>
+                <field name="hjrs_category"/>
+                <field name="impact_factor"/>
+                <field name="tag_ids"/>
+
+
+                <group expand="1" string="Group By">
+                    <filter string="Users" name='user_id' context="{'group_by':'user_id'}"/>
+                    <filter string="State" name='state' context="{'group_by':'state'}"/>
+                    <filter string="Department" name='department' context="{'group_by':'department'}"/>
+                    <filter string="Category" name='category' context="{'group_by':'category'}"/>
+                    <filter string="HJRS Category" name='hjrs_category' context="{'group_by':'hjrs_category'}"/>
+                    <filter string="SDGs" name='tag_ids' context="{'group_by':'tag_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="profile_search" model="ir.ui.view">
+        <field name="name">profile_search</field>
+        <field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="appointment"/>
+
+
+                <group expand="1" string="Group By">
+                    <filter string="Department" name='department' context="{'group_by':'department'}"/>
+                    <filter string="Appointment" name='appointment' context="{'group_by':'appointment'}"/>
+
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

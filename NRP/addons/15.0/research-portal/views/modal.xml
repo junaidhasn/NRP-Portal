@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<template id="modal_subscription_form" name="SubscriptionForm">
+
+    <div class="modal" id="addData" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Choose Location</h4>
+            </div>
+            <div class="modal-body">
+                Checking modal
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default"
+                        id="dismiss" data-dismiss="modal">Close
+                </button>
+                <button type="button">Submit</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</template>
+</odoo>

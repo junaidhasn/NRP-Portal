@@ -1,0 +1,41 @@
+<odoo>
+    <record id="research_project_kanban" model="ir.ui.view">
+        <field name="name">research_project_kanban</field>
+        <field name="model">research_project</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="user_id"/>
+                <field name="state"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{kanban_color(record.state.raw_value)} oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img alt="Avatar"
+                                     t-att-src="kanban_image('res.users', 'avatar_128', record.user_id.raw_value)"/>
+                            </div>
+
+                            <div class="oe_kanban_details">
+                                <ul>
+                                    <li>
+                                        <h5>
+                                            <field name="user_id"/>
+                                        </h5>
+                                    </li>
+                                    <li>
+                                        <field name="state"/>
+                                    </li>
+                                    <li>
+                                        <field name="title"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

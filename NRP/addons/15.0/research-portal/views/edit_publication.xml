@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="edit_publication_template" name="Edit Publication Form">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <!-- Your page title -->
+                <t t-set="page_title">Edit Publication</t>
+
+                <!-- Main content -->
+                <div class="container mt-2">
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2">
+                            <!-- Edit form -->
+                            <form class="form" method="post" enctype="multipart/form-data"
+                                  t-att-action="'/faculty/edit_publication/' + str(publication.id)">
+                                <!-- CSRF token -->
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <!-- Publication title field -->
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           t-att-value="publication.name"/>
+                                </div>
+
+                                <!-- Publication title field -->
+                                <div class="form-group">
+                                    <label for="title">Title</label>
+                                    <input type="text" class="form-control" id="title" name="title"
+                                           t-att-value="publication.title"/>
+                                </div>
+
+
+                                <!-- Affiliated Organization field -->
+                                <div class="form-group">
+                                    <label for="affiliated_organization">Affiliated Organization</label>
+                                    <input type="text" class="form-control" id="affiliated_organization_id"
+                                           name="affiliated_organization"
+                                           t-att-value="publication.affiliated_organization"/>
+                                </div>
+
+                                <!-- Publisher field -->
+                                <div class="form-group">
+                                    <label for="publisher">Publisher</label>
+                                    <input type="text" class="form-control" id="publisher_id" name="publisher"
+                                           t-att-value="publication.publisher"/>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label" for="permit_id">SDGs</label>
+                                    <div class="col-sm-10">
+                                        <select multiple="multiple" name="permit_id" class="form-control select2">
+                                            <t t-foreach="sdgs" t-as="sdg">
+                                                <option t-att="{'value':sdg.name}">
+                                                    <t t-out="sdg.title"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label" for="author_id">Authors</label>
+                                    <div class="col-sm-4">
+                                        <select multiple="multiple" name="author_id" class="form-control select2" required="true">
+                                            <t t-foreach="faculty" t-as="f">
+                                                <option t-att="{'value':f.name}">
+                                                    <t t-out="f.nims"/>
+                                                    =>
+                                                    <t t-out="f.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+
+                                    <label class="col-sm-2 col-form-label" for="other_author_id">Other Authors</label>
+                                    <div class="col-sm-4">
+                                        <select multiple="multiple" name="other_author_id" class="form-control select2">
+                                            <t t-foreach="other_author" t-as="f">
+                                                <option t-att="{'value':f.name}">
+                                                    <t t-out="f.name"/>
+                                                    =>
+                                                    <t t-out="f.affiliated_organization"/>
+
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+
+                                </div>
+
+
+                                <!--                            <label class="col-sm-2 col-form-label" for="other_author_id">Other Authors</label>-->
+                                <!--                            <div class="col-sm-4">-->
+                                <!--                                <select multiple="multiple" name="other_author_id" class="form-control select2">-->
+                                <!--                                    <t t-foreach="faculty" t-as="f">-->
+                                <!--                                        <option t-att="{'value':f.name}">-->
+                                <!--                                            <t t-out="f.name"/>-->
+                                <!--                                            =>-->
+                                <!--                                            <t t-out="f.affiliated_organization"/>-->
+
+                                <!--                                        </option>-->
+                                <!--                                    </t>-->
+                                <!--                                </select>-->
+                                <!--                            </div>-->
+                                <!--                        </div>-->
+
+                                <!-- Volume field -->
+                                <div class="form-group">
+                                    <label for="volume">Volume</label>
+                                    <input type="text" class="form-control" id="volume" name="volume"
+                                           t-att-value="publication.volume"/>
+                                </div>
+
+                                <!-- ISSN field -->
+                                <div class="form-group">
+                                    <label for="issn">Issn</label>
+                                    <input type="text" class="form-control" id="issn" name="issn"
+                                           t-att-value="publication.issn"/>
+                                </div>
+
+                                <!-- DOI field -->
+                                <div class="form-group">
+                                    <label for="doi">DOI</label>
+                                    <input type="url" class="form-control" id="doi" name="doi"
+                                           t-att-value="publication.doi"/>
+                                </div>
+
+                                <!-- Issue field -->
+                                <div class="form-group">
+                                    <label for="issue">Issue</label>
+                                    <input type="text" class="form-control" id="issue" name="issue"
+                                           t-att-value="publication.issue"/>
+                                </div>
+
+                                <!-- Pages field -->
+                                <div class="form-group">
+                                    <label for="pages">Pages</label>
+                                    <input type="text" class="form-control" id="pages" name="pages"
+                                           t-att-value="publication.pages"/>
+                                </div>
+
+                                <!-- Publication Category field -->
+                                <div class="form-group">
+                                    <label for="category">Publication Category</label>
+                                    <select name="category" id="category_type" class="form-control link-style">
+                                        <option t-attf-value="conference"
+                                                t-att-selected="publication.category == 'conference' and 'selected' or None">
+                                            Conference
+                                        </option>
+                                        <option t-attf-value="journal"
+                                                t-att-selected="publication.category == 'journal' and 'selected' or None">
+                                            Journal
+                                        </option>
+                                    </select>
+                                </div>
+
+
+                                <!-- Year field -->
+                                <div class="form-group">
+                                    <label for="year">Year</label>
+                                    <select name="year" id="year_id" class="form-control link-style">
+                                        <option value="2015" t-att-selected="publication.year == '2015' and 'selected'">
+                                            2015
+                                        </option>
+                                        <option value="2016" t-att-selected="publication.year == '2016' and 'selected'">
+                                            2016
+                                        </option>
+                                        <option value="2017" t-att-selected="publication.year == '2017' and 'selected'">
+                                            2017
+                                        </option>
+                                        <option value="2018" t-att-selected="publication.year == '2018' and 'selected'">
+                                            2018
+                                        </option>
+                                        <option value="2019" t-att-selected="publication.year == '2019' and 'selected'">
+                                            2019
+                                        </option>
+                                        <option value="2020" t-att-selected="publication.year == '2020' and 'selected'">
+                                            2020
+                                        </option>
+                                        <option value="2021" t-att-selected="publication.year == '2021' and 'selected'">
+                                            2021
+                                        </option>
+                                        <option value="2022" t-att-selected="publication.year == '2022' and 'selected'">
+                                            2022
+                                        </option>
+                                        <option value="2023" t-att-selected="publication.year == '2023' and 'selected'">
+                                            2023
+                                        </option>
+                                        <option value="2024" t-att-selected="publication.year == '2024' and 'selected'">
+                                            2024
+                                        </option>
+                                        <option value="2025" t-att-selected="publication.year == '2025' and 'selected'">
+                                            2025
+                                        </option>
+                                    </select>
+
+                                </div>
+
+
+                                <div id="conference_fields" style="display: none;">
+                                    <!-- Conference Location field -->
+                                    <div class="form-group">
+                                        <label for="location">Conference Location</label>
+                                        <input type="text" class="form-control" id="location" name="location"
+                                               t-att-value="publication.location"/>
+                                    </div>
+
+                                    <!-- Conference Date field -->
+                                    <div class="form-group">
+                                        <label for="date">Conference Date</label>
+                                        <input type="date" class="form-control" id="date" name="date"
+                                               t-att-value="publication.date"/>
+                                    </div>
+
+                                    <!--                                    <div class="form-group">-->
+                                    <!--                                        <label for="date">Attachement</label>-->
+                                    <!--                                        <input type="file" class="form-control" id="attachment"-->
+                                    <!--                                               name="attachment"-->
+                                    <!--                                               t-att-value="publication.attachment"/>-->
+                                    <!--                                    </div>-->
+
+                                    <!--                                    <*** EDIT ATTACHMENT***>-->
+                                    <!--                                    <div class="form-group">-->
+                                    <!--                                        <label for="attachment">Attachment</label>-->
+                                    <!--                                        <input type="file" class="form-control" id="attachment" name="attachment"-->
+                                    <!--                                               multiple="true" accept="image/*,application/pdf,video/*"/>-->
+                                    <!--                                    </div>-->
+
+                                </div>
+
+                                <!-- Fields for Journal -->
+                                <div id="journal_fields" style="display: none;">
+                                    <!-- HJRS Category field -->
+                                    <div class="form-group">
+                                        <label for="hjrs_category">HJRS Category</label>
+                                        <select name="hjrs_category" id="hjrs_category" class="form-control link-style">
+                                            <option value="w"
+                                                    t-att-selected="publication.hjrs_category == 'w' and 'selected'">W
+                                            </option>
+                                            <option value="x"
+                                                    t-att-selected="publication.hjrs_category == 'x' and 'selected'">X
+                                            </option>
+                                            <option value="y"
+                                                    t-att-selected="publication.hjrs_category == 'y' and 'selected'">Y
+                                            </option>
+                                            <!-- Add more options as needed -->
+                                        </select>
+                                    </div>
+
+                                    <!--                                    <div class="form-group">-->
+                                    <!--                                        <label for="jcr_category">JCR Category</label>-->
+
+                                    <!--                                        <select name="jcr_category" id="jcr_category" class="form-control link-style">-->
+                                    <!--                                            <option value='biotechnology and applied microbiology'>Biotechnology and-->
+                                    <!--                                                Applied-->
+                                    <!--                                                Microbiology-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value="cardiac and cardiovascular systems">Cardiac and-->
+                                    <!--                                                Cardiovascular-->
+                                    <!--                                                Systems-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value="computer science">Computer Science</option>-->
+                                    <!--                                            <option value="information systems">Information Systems</option>-->
+                                    <!--                                            <option value="engineering, multidisciplinary">Engineering,-->
+                                    <!--                                                Multidisciplinary-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value="immunology">Immunology</option>-->
+                                    <!--                                            <option value="instruments and instrumentation">Instruments and-->
+                                    <!--                                                Instrumentation-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value="metallurgy and metallurgical engineering">Metallurgy and-->
+                                    <!--                                                Metallurgical Engineering-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value="physics, multidisciplinary">Physics, Multidisciplinary-->
+                                    <!--                                            </option>-->
+                                    <!--                                            <option value=">radiology, nuclear medicine and medical imaging">Radiology,-->
+                                    <!--                                                Nuclear-->
+                                    <!--                                                Medicine and Medical Imaging-->
+                                    <!--                                            </option>-->
+                                    <!--                                        </select>-->
+                                    <!--                                    </div>-->
+
+
+                                    <!-- Impact Factor field -->
+                                    <div class="form-group">
+                                        <label for="impact_factor">Impact Factor</label>
+                                        <input type="text" class="form-control" id="impact_factor" name="impact_factor"
+                                               t-att-value="publication.impact_factor"/>
+                                    </div>
+
+
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label for="attachment0" class="col-sm-4 col-form-label">Attachment One</label>
+                                    <div class="col-sm-6">
+                                        <input type="file" name="attachment0" id="attachment0"
+                                               class="file"/>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group row">
+                                    <label for="attachment1" class="col-sm-4 col-form-label">Attachment Two</label>
+                                    <div class="col-sm-6">
+                                        <input type="file" name="attachment1" id="attachment1"
+                                               class="file"/>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="abstract">Abstract</label>
+                                    <textarea class="form-control" id="abstract" name="abstract"
+                                              t-att-value="publication.abstract"></textarea>
+                                </div>
+
+
+                                <!--                                <div class="form-group row">-->
+                                <!--                                <label class="col-sm-2 col-form-label" for="author_id">Authors</label>-->
+                                <!--                                <div class="col-sm-4">-->
+                                <!--                                    <select multiple="multiple" name="author_id" class="form-control select2">-->
+                                <!--                                    <t t-foreach="faculty" t-as="f">-->
+                                <!--                                        <option t-att="{'value':f.name}" >-->
+                                <!--                                            <t t-out="f.nims"/>-->
+                                <!--                                            =>-->
+                                <!--                                            <t t-out="f.name"/>-->
+                                <!--                                        </option>-->
+                                <!--                                    </t>-->
+                                <!--                                    </select>-->
+                                <!--                                </div>-->
+                                <!--                                </div>-->
+
+
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+            const categorySelect = document.getElementById("category_type");
+            const conferenceFields = document.getElementById("conference_fields");
+            const journalFields = document.getElementById("journal_fields");
+
+            const event = new Event('change');
+
+            categorySelect.addEventListener("change", function () {
+            if (categorySelect.value === "conference") {
+            conferenceFields.style.display = "block";
+            journalFields.style.display = "none";
+            } else if (categorySelect.value === "journal") {
+            conferenceFields.style.display = "none";
+            journalFields.style.display = "block";
+            } else {
+            conferenceFields.style.display = "none";
+            journalFields.style.display = "none";
+            }
+            });
+
+            // Trigger the change event initially
+            categorySelect.dispatchEvent(event);
+            });
+        </script>
+    </template>
+</odoo>

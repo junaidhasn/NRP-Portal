@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="new_training_form_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <form method="post">
+                    <div class="form-group row">
+                        <label for="title" class="col-sm-2 col-form-label">Training Title</label>
+                        <div class="col-sm-10">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="title" id="title" class="form-control" required="required"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="date_from" class="col-sm-2 col-form-label">Date from</label>
+                        <div class="col-sm-10">
+                            <input type="date" name="date_from" id="date_from" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="date_to" class="col-sm-2 col-form-label">Date to</label>
+                        <div class="col-sm-10">
+                            <input type="date" name="date_to" id="date_to" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="organization" class="col-sm-2 col-form-label">Organization Attended</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="organization" id="organization" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="remarks" class="col-sm-2 col-form-label">Remarks</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="remarks" id="remarks" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary pull-left">Create Training</button>
+                        </div>
+                    </div>
+
+
+                </form>
+
+            </t>
+        </t>
+
+
+    </template>
+</odoo>

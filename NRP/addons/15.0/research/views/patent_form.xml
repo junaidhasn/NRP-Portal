@@ -1,0 +1,65 @@
+<odoo>
+    <record id="patent_form" model="ir.ui.view">
+        <field name="name">patent_form</field>
+        <field name="model">patent</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test2">
+                <header>
+                    <button name="action_process" type="object" groups="research.research_group_civil,
+                    research.research_group_mechanical,research.research_group_electrical,research.research_group_computer_engineering,
+                    research.research_group_computer_science,research.research_group_nusash"
+                            string="Process" class="btn-success"/>
+
+
+                    <button name="action_not_approve" type="object" groups="research.research_group_director"
+                            string="Not Approved" class="btn-success"/>
+                    <button name="action_approve" type="object" groups="research.research_group_director"
+                            string="Approved" class="btn-success"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="patent_title"/>
+                        </h1>
+                    </div>
+
+
+                    <group name="patents">
+
+                        <group>
+                            <div/>
+                            <field name="patent_pi"/>
+                            <field name="patent_license"/>
+
+                        </group>
+                        <group>
+                            <div/>
+                            <field name="patent_status"/>
+
+                            <!-- Conditional Block -->
+                            <field name="filed_date" attrs="{'invisible': [('patent_status', '!=', 'filed')]}"/>
+                            <field name="granted_date" attrs="{'invisible': [('patent_status', '!=', 'granted')]}"/>
+                            <field name="licensee_name" attrs="{'invisible': [('patent_status', '!=', 'licenced')]}"/>
+                            <!-- End of Conditional Block -->
+                        </group>
+
+
+                    </group>
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" wodget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

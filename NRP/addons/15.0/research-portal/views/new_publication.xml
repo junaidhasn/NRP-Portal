@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="new_publication_form_view_portal">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <h4 style="color:Tomato;">Note - As a first step please enter details about authors of the paper not part of NUTech faculty in Other Authors
+                    section</h4>
+                <form method="post" enctype="multipart/form-data">
+                    <div class="form-group row">
+                        <label for="name" class="col-sm-2 col-form-label">Publication Title</label>
+                        <div class="col-sm-10">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="name" id="name" class="form-control" required="required"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="title" class="col-sm-2 col-form-label">Conference/ Journal Title</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="title" id="title_name" class="form-control" required="required"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="category" class="col-sm-2 col-form-label">Publication Category</label>
+                        <div class="col-sm-10">
+                            <select name="category" id="category_type" class="form-control link-style">
+                                <option t-attf-value="conference">Conference</option>
+                                <option t-attf-value="journal">Journal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="year" class="col-sm-2 col-form-label">Year</label>
+                        <div class="col-sm-10">
+                            <select name="year" id="year_id" class="form-control link-style">
+                                <option value='2015'>2015</option>
+                                <option value="2016">2016</option>
+                                <option value="2017">2017</option>
+                                <option value="2018">2018</option>
+                                <option value="2019">2019</option>
+                                <option value="2020">2020</option>
+                                <option value="2021">2021</option>
+                                <option value="2022">2022</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+
+                            </select>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="publisher" class="col-sm-2 col-form-label">Publisher</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="publisher" id="publisher_name" class="form-control"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="permit_id">SDGs</label>
+                        <div class="col-sm-10">
+                            <select multiple="multiple" name="permit_id" class="form-control select2">
+                                <t t-foreach="sdgs" t-as="sdg">
+                                    <option t-att="{'value':sdg.name}">
+                                        <t t-out="sdg.title"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label" for="author_id">Author</label>
+                        <div class="col-sm-4">
+                            <input type="text" id="searchInput" onkeyup="searchNames()"
+                                   placeholder="Search for names.."/>
+                            <select multiple="multiple" name="author_id" id="author_id" class="form-control select2" required="true">
+                                <t t-foreach="faculty" t-as="f">
+                                    <option t-att="{'value':f.name}">
+                                        <t t-out="f.nims"/>
+                                        =>
+                                        <t t-out="f.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+
+                        <script>
+                            function searchNames() {
+                            var input, filter, select, option, i;
+                            input = document.getElementById("searchInput");
+                            filter = input.value.toUpperCase();
+                            select = document.getElementById("author_id");
+                            option = select.getElementsByTagName("option");
+                            for (i = 0; i&lt; option.length; i++) {
+                            txtValue = option[i].textContent || option[i].innerText;
+                            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            option[i].style.display = "";
+                            } else {
+                            option[i].style.display = "none";
+                            }
+                            }
+                            }
+                        </script>
+
+                    </div>
+                        <div class="form-group row" >
+                            <label class="col-sm-2 col-form-label" for="other_author_id">Other Authors</label>
+                            <div class="col-sm-8">
+                                <input type="text" id="searchOtherInput" onkeyup="searchOtherAuthors()"
+                                       placeholder="Search for names.."/>
+                                <select multiple="multiple" name="other_author_id" id="other_author_id"
+                                        class="form-control select2">
+                                    <t t-foreach="other_author" t-as="f">
+                                        <option t-att="{'value':f.name}">
+                                            <t t-out="f.name"/>
+                                            =>
+                                            <t t-out="f.affiliated_organization"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <a t-attf-href="/publication/other_author">Add Author</a>
+                                <!--                                <a t-attf-href="/publication/modal">Add Author</a>-->
+
+
+                            </div>
+
+
+                            <script>
+                                function searchOtherAuthors() {
+                                var input, filter, select, option, i;
+                                input = document.getElementById("searchOtherInput");
+                                filter = input.value.toUpperCase();
+                                select = document.getElementById("other_author_id");
+                                option = select.getElementsByTagName("option");
+                                for (i = 0; i&lt; option.length; i++) {
+                                txtValue = option[i].textContent || option[i].innerText;
+                                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                                option[i].style.display = "";
+                                } else {
+                                option[i].style.display = "none";
+                                }
+                                }
+                                }
+                            </script>
+                        </div>
+
+
+
+
+
+                    <div class="form-group row">
+                        <label for="affiliated_organization" class="col-sm-2 col-form-label">Affiliated Organization
+                        </label>
+                        <div class="col-sm-10">
+                            <input type="text" name="affiliated_organization" id="affiliated_organization_name"
+                                   class="form-control"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="volume" class="col-sm-2 col-form-label">Volume</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="volume" id="volume_name" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="issn" class="col-sm-2 col-form-label">ISSN</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="issn" id="issn_name" class="form-control"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="doi" class="col-sm-2 col-form-label">DOI</label>
+                        <div class="col-sm-10">
+                            <input type="url" name="doi" id="doi_name" class="form-control"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="issue" class="col-sm-2 col-form-label">Issue</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="issue" id="issue_name" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="pages" class="col-sm-2 col-form-label">Pages</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="pages" id="pages_name" class="form-control"/>
+                        </div>
+                    </div>
+                    <div id="conference_fields" style="display: none;">
+                        <div class="form-group row">
+                            <label for="location" class="col-sm-2 col-form-label">Conference Location</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="location" id="location_name" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="date" class="col-sm-2 col-form-label">Conference Date</label>
+                            <div class="col-sm-10">
+                                <input type="date" id="date_name" name="date" value="2018-07-22" min="2010-01-01"
+                                       max="2025-12-31"/>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div id="journal_fields" style="display: none;">
+                        <div class="form-group row">
+                            <label for="hjrs_category" class="col-sm-2 col-form-label">HJRS Category</label>
+                            <div class="col-sm-10">
+                                <select name="hjrs_category" id="hjrs_category_id" class="form-control link-style">
+                                    <option t-attf-value='w'>W</option>
+                                    <option t-attf-value="x">X</option>
+                                    <option t-attf-value="y">Y</option>
+
+
+                                </select>
+
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <label for="impact_factor" class="col-sm-2 col-form-label">Impact Factor</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="impact_factor" id="impact_factor_name" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--                    <div class="form-group row">-->
+                    <!--                        <label for="attachment" class="col-sm-2 col-form-label">Attachment</label>-->
+                    <!--                        <div class="col-sm-10">-->
+                    <!--                            <input type="file" name="attachment" id="attachment_name"-->
+                    <!--                                   class="form-control"/>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+
+
+                    <div class="form-group row">
+                        <label for="attachment0" class="col-sm-2 col-form-label">Attachment One</label>
+                        <div class="col-sm-4">
+                            <input type="file" name="attachment0" id="attachment0"
+                                   class="file"/>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="attachment1" class="col-sm-4 col-form-label">Attachment Two</label>
+                            <div class="col-sm-6">
+                                <input type="file" name="attachment1" id="attachment1"
+                                       class="file"/>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="abstract" class="col-sm-2 col-form-label">Abstract</label>
+                        <div class="col-sm-10">
+                            <textarea name="abstract" id="abstract_name" class="form-control"
+                                      required="required"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary pull-left">Create Publication</button>
+                        </div>
+
+                    </div>
+
+
+                </form>
+
+            </t>
+        </t>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+            const categorySelect = document.getElementById("category_type");
+            const conferenceFields = document.getElementById("conference_fields");
+            const journalFields = document.getElementById("journal_fields");
+
+            const event = new Event('change');
+
+
+            categorySelect.addEventListener("change", function () {
+            if (categorySelect.value === "conference") {
+            conferenceFields.style.display = "block";
+            journalFields.style.display = "none";
+            } else if (categorySelect.value === "journal") {
+            conferenceFields.style.display = "none";
+            journalFields.style.display = "block";
+            } else {
+            conferenceFields.style.display = "none";
+            journalFields.style.display = "none";
+            }
+            });
+            categorySelect.dispatchEvent(event);
+            });
+
+
+        </script>
+
+    </template>
+
+
+    <template id="add_other_author_form">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <form method="post">
+                    <div class="form-group row">
+                        <label for="name" class="col-sm-2 col-form-label">Name</label>
+                        <div class="col-sm-10">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="name" id="name" class="form-control" required="required"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="affiliated_organization" class="col-sm-2 col-form-label">Affiliated Organization
+                        </label>
+                        <div class="col-sm-10">
+                            <input type="text" name="affiliated_organization" id="affiliated_organization"
+                                   class="form-control" required="required"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row">
+                        <label for="remarks" class="col-sm-2 col-form-label">Remarks</label>
+                        <div class="col-sm-10">
+                            <input type="text" name="remarks" id="remarks" class="form-control" required="required"/>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-10">
+
+                            <button type="submit"
+                                    class="btn btn-primary pull-left">Create
+                                Author
+                            </button>
+
+
+                        </div>
+                    </div>
+
+
+                </form>
+            </t>
+        </t>
+
+    </template>
+</odoo>

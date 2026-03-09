@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="edit_training_template" name="Edit Training Form">
+        <t t-call="portal.portal_layout">
+            <t t-call="portal.portal_table">
+                <!-- Your page title -->
+                <t t-set="page_title">Edit Project</t>
+
+                <!-- Main content -->
+                <div class="container mt-2">
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2">
+                            <!-- Edit form -->
+                            <form class="form" method="post"
+                                  t-att-action="'/faculty/training/edit_training/' + str(training.id)">
+                                <!-- CSRF token -->
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <!-- Publication title field -->
+                                <div class="form-group">
+                                    <label for="title">Title</label>
+                                    <input type="text" class="form-control" id="title" name="title"
+                                           t-att-value="training.title"/>
+                                </div>
+
+                                <!-- Publication title field -->
+                                <div class="form-group">
+                                    <label for="organization">Organization</label>
+                                    <input type="text" class="form-control" id="organization" name="organization"
+                                           t-att-value="training.organization"/>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="date_from">Date From</label>
+                                    <input type="date" class="form-control" id="date_from" name="date_from"
+                                           t-att-value="training.date_from"/>
+                                </div>
+
+                                <!-- Issue field -->
+                                <div class="form-group">
+                                    <label for="date_to">Date To</label>
+                                    <input type="date" class="form-control" id="date_to" name="date_to"
+                                           t-att-value="training.date_to"/>
+                                </div>
+
+                                <!-- Impact Factor field -->
+                                <div class="form-group">
+                                    <label for="remarks">Remarks</label>
+                                    <input type="text" class="form-control" id="remarks" name="remarks"
+                                           t-att-value="training.remarks"/>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,24 @@
+<odoo>
+    <record id="award_achievement_search" model="ir.ui.view">
+        <field name="name">award_achievement_search</field>
+        <field name="model">award_achievement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="title"/>
+                <field name="department"/>
+                <field name="type"/>
+
+
+
+                <group expand="1" string="Group By">
+                    <filter string="Users" name='user_id' context="{'group_by':'user_id'}"/>
+                    <filter string="State" name='state' context="{'group_by':'state'}"/>
+                    <filter string="Department" name='department' context="{'group_by':'department'}"/>
+
+
+
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

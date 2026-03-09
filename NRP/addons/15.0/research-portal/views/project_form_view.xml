@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="project_list_view_form" inherit_id="portal.portal_sidebar">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-if="page_name == 'project_form_view'">
+                <section style="background-color: #eee;">
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <!-- Empty column for spacing -->
+                        </div>
+                        <div class="col-sm-9 d-flex justify-content-end">
+                            <span style="background-color: #9EC8B9; font-size: 1.5em; padding: 5px; border-radius: 5px; color: #092635; margin-top: 10px;">
+                                <strong>
+                                    <t t-esc="project.state"/>
+                                </strong>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="container py-2">
+                        <div class="row">
+
+                            <div class="col-lg-8">
+                                <div class="card mb-4">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Title</strong>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.title"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+                                        <!--                                        <div class="row">-->
+                                        <!--                                            <div class="col-sm-3">-->
+                                        <!--                                                <p class="mb-0">-->
+                                        <!--                                                    <strong>Project Category</strong>-->
+                                        <!--                                                </p>-->
+                                        <!--                                            </div>-->
+                                        <!--                                            <div class="col-sm-9">-->
+                                        <!--                                                <p class="text-muted mb-0">-->
+                                        <!--                                                    <t t-esc="project.cat"/>-->
+                                        <!--                                                </p>-->
+                                        <!--                                            </div>-->
+                                        <!--                                        </div>-->
+                                        <!--                                        <hr/>-->
+
+
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>PI</strong>
+                                                </p>
+                                            </div>
+                                            <!--                                            <div class="col-sm-3">-->
+                                            <!--                                                <p class="text-muted mb-0">-->
+                                            <!--                                                    <t t-esc="project.co_pi"/>-->
+                                            <!--                                                </p>-->
+                                            <!--                                            </div>-->
+                                            <t t-foreach="project.faculty_ids" t-as="f_id">
+                                                <t t-out="f_id.name"/>
+                                                <br/>
+                                            </t>
+                                            <hr/>
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Funding Agency</strong>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.funding_agency"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <hr/>
+
+
+                                        <div class="row">
+
+
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Project Scope</strong>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.project_scope"/>
+                                                </p>
+                                            </div>
+
+
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Project Type</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.project_type"/>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <hr/>
+                                        <div class="row">
+
+
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Grant</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.grant"/>
+                                                </p>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Project Category</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.project_cat"/>
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                        <hr/>
+
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>HR induction</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.hr_induction"/>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Procurement</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.procurement"/>
+                                                </p>
+                                            </div>
+                                        </div>
+
+
+                                        <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <p class="mb-0">
+                                                    <strong>Remarks</strong>
+                                                </p>
+                                            </div>
+
+                                            <div class="col-sm-9">
+                                                <p class="text-muted mb-0">
+                                                    <t t-esc="project.remarks"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                         <hr/>
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <p class="mb-0">
+                                                    <h5>SDGs</h5>
+                                                </p>
+
+                                                <p class="text-muted mb-0">
+                                                    <t t-foreach="project.tag_ids" t-as="tag">
+                                                        <span t-esc="tag.title"/>
+                                                        <br/>
+                                                    </t>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <a t-attf-href="/faculty/project/send_to_hod/#{project.id}"
+                                               class="btn btn-primary mt-3"
+                                               t-if="project.state == 'draft'">Process
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="container py-2">
+                    <h1>Chat Box</h1>
+                    <t t-call="portal.message_thread">
+                        <t t-set="object" t-value="project"/>
+                    </t>
+                </div>
+            </t>
+
+
+        </xpath>
+
+
+    </template>
+</odoo>

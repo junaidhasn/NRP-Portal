@@ -1,0 +1,16 @@
+<odoo>
+    <record id="research_project_tree" model="ir.ui.view">
+        <field name="name">project_tree</field>
+        <field name="model">research_project</field>
+        <field name="arch" type="xml">
+            <tree string="Channel" decoration-success="state=='approved'" decoration-danger="state=='cancelled'">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="title"/>
+                <field name="funding_agency"/>
+                <field name="total_budget"/>
+                <field name="budget_received"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

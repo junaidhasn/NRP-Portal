@@ -1,0 +1,7 @@
+<odoo>
+    <record id="faculty_menu_action" model="ir.actions.act_window">
+        <field name="name">Faculty action</field>
+        <field name="res_model">faculty_information</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+</odoo>
